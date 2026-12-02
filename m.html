@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yaad — HM29Live</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>HM29</b><i>Live</i></span></a>
+  <a class="btn primary sm" href="scan.html">📷 Scan</a>
+</div></header>
+<main class="page"><div class="wrap" style="max-width:760px">
+  <div class="panel" id="root"><p class="note">Yaad load ho rahi hai…</p></div>
+  <p class="note" style="text-align:center;margin-top:20px"><span data-hm="owner"></span> — <span data-hm="role"></span></p>
+</div></main>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/memory.js"></script>
+<script>
+  var id = new URLSearchParams(location.search).get("id");
+  Memory.loadManifest().then(function (cs) {
+    var c = cs.filter(function (x) { return x.id === id; })[0];
+    if (!c) throw new Error("Yeh yaad nahi mili.");
+    document.title = c.title + " — HM29Live";
+    Memory.open(c, document.getElementById("root"), { autoplay: false });
+  }).catch(function (e) {
+    document.getElementById("root").innerHTML = "";
+    var p = document.createElement("p"); p.className = "note err"; p.textContent = e.message || "Load nahi ho saki."; document.getElementById("root").appendChild(p);
+  });
+</script>
+</body>
+</html>

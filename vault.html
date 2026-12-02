@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Wallet — HM29Live</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .item{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:rgba(255,255,255,.04);flex-wrap:wrap}
+  .item .t{flex:1;min-width:160px}
+  .item small{color:var(--mute)}
+  dialog{background:#0c1226;color:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:560px;width:92%}
+  dialog::backdrop{background:rgba(0,0,0,.7)}
+  pre{white-space:pre-wrap;font-family:inherit;margin:12px 0}
+  .pin{letter-spacing:.5em;text-align:center;font-size:1.4rem}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>HM29</b><i>Live</i></span></a>
+  <a class="btn sm" href="index.html">Home</a>
+</div></header>
+
+<main class="page"><div class="wrap" style="max-width:720px">
+  <span class="eyebrow">Secret Wallet</span>
+  <h1 class="title">Aap ka <span class="gold">mehfooz</span> wallet 🔐</h1>
+
+  <div class="panel hide" id="setup">
+    <h3>Pehli dafa PIN banayein</h3>
+    <p class="note">Kam az kam 6 digits. <b>PIN bhool gaye to data wapas nahi aa sakta</b> — koi bhi (HM29Live samet) isay khol nahi sakta.</p>
+    <label>Naya PIN</label><input id="pin1" type="password" inputmode="numeric" class="pin" autocomplete="new-password">
+    <label>PIN dobara</label><input id="pin2" type="password" inputmode="numeric" class="pin" autocomplete="new-password">
+    <button class="btn primary" id="doSetup">Wallet banayein</button>
+    <p class="note" id="setupMsg"></p>
+  </div>
+
+  <div class="panel hide" id="unlock">
+    <h3>PIN darj karein</h3>
+    <input id="pin" type="password" inputmode="numeric" class="pin" autocomplete="current-password">
+    <button class="btn primary" id="doUnlock">Kholein</button>
+    <p class="note" id="unlockMsg"></p>
+    <p class="note"><a href="#" id="reset" style="text-decoration:underline">PIN bhool gaye? Wallet reset (saara data delete)</a></p>
+  </div>
+
+  <div class="hide" id="main">
+    <div class="panel">
+      <h3>Nayi cheez mehfooz karein</h3>
+      <div class="row">
+        <div><label>Naam</label><input id="itTitle" placeholder="Wasiyat 2026"></div>
+        <div><label>Category</label>
+          <select id="itCat"><option>Wasiyat / Will</option><option>Ahem Document</option><option>Project</option><option>Raaz / Secret Note</option><option>Other</option></select>
+        </div>
+      </div>
+      <label>Note (ya sirf file chunein)</label>
+      <textarea id="itNote" rows="3" placeholder="Yahan likhein…"></textarea>
+      <label>File (PDF, photo, document…)</label>
+      <input type="file" id="itFile">
+      <button class="btn primary" id="save">🔒 Mehfooz karein</button>
+      <button class="btn" id="lockNow">Lock karein</button>
+      <p class="note" id="saveMsg"></p>
+    </div>
+    <h3 style="margin:28px 0 4px">Aap ki cheezen</h3>
+    <div id="list"></div>
+  </div>
+
+  <p class="note" style="margin-top:26px">Is waqt wallet isi device/browser mein encrypted mehfooz hota hai (AES-256, PIN se). Browser data clear karne par ya device badalne par yeh nahi milega — baad ke version mein encrypted cloud backup shamil hoga.</p>
+</div></main>
+
+<dialog id="dlg"><h3 id="dTitle"></h3><pre id="dBody"></pre><button class="btn" id="dClose">Band</button></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/vault.js"></script>
+</body>
+</html>
