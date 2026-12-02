@@ -40,6 +40,11 @@
     scene.addEventListener("arReady", function () { reticle.classList.add("on"); say("Camera ko tasveer par rakhein…"); });
     scene.addEventListener("arError", function () { say("Camera shuru nahi ho saka. Permission check karein.", "err"); });
     running = true;
+    setTimeout(function () {
+      if (running && !reticle.classList.contains("on") && !opened) {
+        say("Camera shuru nahi hua. Browser mein camera ki ijazat (Allow) dein aur page dobara kholein.", "err");
+      }
+    }, 20000);
   }
 
   function found(c) {
@@ -75,6 +80,10 @@
   }
 
   $("startBtn").addEventListener("click", function () {
+    if (!window.AFRAME || !window.MINDAR) {
+      startMsg.textContent = "Scanner ki libraries load nahi huin. Internet check karke page dobara kholein.";
+      startMsg.className = "note err"; return;
+    }
     startMsg.textContent = "Taiyari ho rahi hai…";
     resolveMind().then(function () {
       startEl.style.display = "none";
