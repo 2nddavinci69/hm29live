@@ -1,3 +1,24 @@
 {
-  "clients": []
+  "clients": [
+    {
+      "id": "hm-0001",
+      "title": "ayatulkursi",
+      "type": "Brand Ad",
+      "target": "clients/hm-0001/target.png",
+      "mind": "clients/hm-0001/target.mind",
+      "videos": [
+        {
+          "name": "video1.mp4",
+          "url": "clients/hm-0001/video1.mp4"
+        }
+      ],
+      "files": [
+        {
+          "name": "ayatulkursi.jpeg",
+          "url": "clients/hm-0001/ayatulkursi.jpeg"
+        }
+      ],
+      "inAll": true
+    }
+  ]
 }
