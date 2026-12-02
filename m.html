@@ -23,8 +23,10 @@
 <script src="js/main.js"></script>
 <script src="js/memory.js"></script>
 <script>
-  var id = new URLSearchParams(location.search).get("id");
-  Memory.loadManifest().then(function (cs) {
+  var qs = new URLSearchParams(location.search), id = qs.get("id");
+  // Normal link: seedha scanner (camera) khulta hai. Yaad seedha dekhni ho to link mein &view=1 lagayen.
+  if (!qs.get("view")) { location.replace("scan.html" + (id ? "?c=" + encodeURIComponent(id) : "")); }
+  else Memory.loadManifest().then(function (cs) {
     var c = cs.filter(function (x) { return x.id === id; })[0];
     if (!c) throw new Error("Yeh yaad nahi mili.");
     document.title = c.title + " — HM29Live";
