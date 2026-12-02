@@ -53,8 +53,17 @@
     if (navigator.vibrate) navigator.vibrate(60);
     say("");
     reticle.classList.remove("on");
-    Memory.open(c, $("memory"), { autoplay: true });
+    var vd = Memory.open(c, $("memory"), { autoplay: true });
     sheet.classList.add("open");
+    // Camera aur awaaz aksar mobile par aapas mein takrate hain: video shuru hote hi camera band kar dete hain.
+    // (Camera chalaye rakhna ho to link ke aakhir mein ?keep=1 lagayen.)
+    if (vd && !params.get("keep")) {
+      var once = function () {
+        vd.removeEventListener("playing", once);
+        setTimeout(stopCamera, 1200);
+      };
+      vd.addEventListener("playing", once);
+    }
     if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {});
   }
 
