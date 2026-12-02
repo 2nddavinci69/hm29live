@@ -51,20 +51,20 @@
     if (opened === c.id) return;
     opened = c.id;
     if (navigator.vibrate) navigator.vibrate(60);
-    say("");
     reticle.classList.remove("on");
-    var vd = Memory.open(c, $("memory"), { autoplay: true });
-    sheet.classList.add("open");
-    // Camera aur awaaz aksar mobile par aapas mein takrate hain: video shuru hote hi camera band kar dete hain.
-    // (Camera chalaye rakhna ho to link ke aakhir mein ?keep=1 lagayen.)
-    if (vd && !params.get("keep")) {
-      var once = function () {
-        vd.removeEventListener("playing", once);
-        setTimeout(stopCamera, 1200);
-      };
-      vd.addEventListener("playing", once);
-    }
-    if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {});
+    var show = function () {
+      say("");
+      Memory.open(c, $("memory"), { autoplay: true });
+      sheet.classList.add("open");
+      if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {});
+    };
+    if (params.get("keep")) { show(); return; }
+    // Pehle camera band (phone halka ho jata hai), phir video shuru: is se video ruk ruk kar nahi chalti.
+    say("Mil gayi! Video tayar ho rahi hai…", "ok");
+    setTimeout(function () {
+      stopCamera();
+      setTimeout(show, 500);
+    }, 50);
   }
 
   function stopCamera() {
@@ -78,7 +78,6 @@
     });
     running = false;
     reticle.classList.remove("on");
-    say("Camera band hai. Video chal rahi hai.", "ok");
   }
 
   function scanAgain() {
