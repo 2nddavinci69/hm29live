@@ -89,8 +89,8 @@
 
   function showLinks(id) {
     var base = ($("base").value.trim() || location.origin + location.pathname.replace(/admin\.html$/, "")).replace(/\/$/, "");
-    var view = base + "/m.html?id=" + id, scan = base + "/scan.html?c=" + id;
-    $("links").textContent = "Dekhne ka link: " + view + "   |   Sirf is yaad ka scanner: " + scan;
-    QRCode.toCanvas($("qr"), view, { width: 220, margin: 2 });
+    var scan = base + "/scan.html?c=" + id;
+    $("links").textContent = "Is yaad ka scanner link (QR isi ka hai): " + scan;
+    QRCode.toCanvas($("qr"), scan, { width: 220, margin: 2 });
   }
 })();
