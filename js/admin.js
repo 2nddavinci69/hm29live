@@ -45,23 +45,24 @@
     say("Tasveer scan ke liye tayar ki ja rahi hai… (thora waqt lag sakta hai)");
 
     var manifest, newEntry, ext = (tf.name.split(".").pop() || "jpg").toLowerCase();
-    var dir = "clients/" + id + "/";
+    // Sab files seedhi clients folder mein, naam ke shuru mein client id (GitHub par folder ka jhanjhat nahi)
+    var dir = "clients/", pre = id + "-";
     var zip = new JSZip();
 
     getManifest().then(function (m) {
       manifest = m;
-      zip.file(dir + "target." + ext, tf);
+      zip.file(dir + pre + "target." + ext, tf);
       var videos = [];
-      vfiles.forEach(function (f) { var n = safeName(f.name); zip.file(dir + n, f); videos.push({ name: f.name, url: dir + n }); });
+      vfiles.forEach(function (f) { var n = pre + safeName(f.name); zip.file(dir + n, f); videos.push({ name: f.name, url: dir + n }); });
       if (vurl) videos.push({ name: "Video", url: vurl });
-      var files = extras.map(function (f) { var n = safeName(f.name); zip.file(dir + n, f); return { name: f.name, url: dir + n }; });
+      var files = extras.map(function (f) { var n = pre + safeName(f.name); zip.file(dir + n, f); return { name: f.name, url: dir + n }; });
       newEntry = { id: id, title: title, type: $("type").value, note: $("note").value.trim() || undefined,
-                   target: dir + "target." + ext, mind: dir + "target.mind", videos: videos, files: files, inAll: true };
+                   target: dir + pre + "target." + ext, mind: dir + pre + "target.mind", videos: videos, files: files, inAll: true };
       manifest.clients = (manifest.clients || []).filter(function (c) { return c.id !== id; });
       manifest.clients.push(newEntry);
       return fileImg(tf);
     }).then(function (img) {
-      return compile([img]).then(function (buf) { zip.file(dir + "target.mind", buf); return img; });
+      return compile([img]).then(function (buf) { zip.file(dir + pre + "target.mind", buf); return img; });
     }).then(function () {
       if (!all) return;
       say("Shared scan file (all.mind) ban rahi hai…");
@@ -91,6 +92,6 @@
     var base = ($("base").value.trim() || location.origin + location.pathname.replace(/admin\.html$/, "")).replace(/\/$/, "");
     var scan = base + "/scan.html?c=" + id;
     $("links").textContent = "Is yaad ka scanner link (QR isi ka hai): " + scan;
-    QRCode.toCanvas($("qr"), scan, { width: 220, margin: 2 });
+    try { QRCode.toCanvas($("qr"), scan, { width: 220, margin: 2 }); } catch (e) { $("qr").style.display = "none"; }
   }
 })();
