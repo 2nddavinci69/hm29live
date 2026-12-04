@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline Save — HM29Live</title>
+<meta name="theme-color" content="#060914">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .item{display:flex;gap:12px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;margin-top:12px;background:rgba(255,255,255,.04);flex-wrap:wrap}
+  .item .t{flex:1;min-width:170px}
+  .item small{color:var(--mute);display:block}
+  progress{width:100%;height:8px}
+  .tick{color:var(--teal);font-weight:600}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>HM29</b><i>Live</i></span></a>
+  <a class="btn primary sm" href="scan.html">📷 Scan</a>
+</div></header>
+
+<main class="page"><div class="wrap" style="max-width:760px">
+  <span class="eyebrow">Safar ke liye</span>
+  <h1 class="title"><span class="gold">Offline</span> save karein 📥</h1>
+  <p class="lead">Hajj, Umrah ya kisi bhi safar se pehle, <b>internet chalta ho tab</b>, yahan se apni yaad (video, documents aur scan file) phone mein mehfooz kar lein. Phir signal na ho tab bhi scan aur video chalenge.</p>
+
+  <div class="panel" style="margin-top:24px">
+    <h3>Pehle yeh 3 kaam karein</h3>
+    <p class="note" style="margin-top:8px">1) Is page par internet ke saath aaye hain (abhi aap hain).<br>2) Neeche apni yaad ke saamne <b>Offline save</b> dabayen aur "mehfooz ho gaya ✓" ka intizar karein.<br>3) Browser menu se <b>"Add to Home screen"</b> (Install) kar lein, taake phone is website ka data na hataye.</p>
+    <p class="note" id="net"></p>
+  </div>
+
+  <div id="list"></div>
+  <p class="note" id="space" style="margin-top:18px"></p>
+  <p class="note">Dhyan rakhein: agar video kisi bahar ke link (doosri website) par hai to wo offline save nahi hoti. Nayi ya badli hui yaad ke baad dobara "Offline save" dabayen.</p>
+</div></main>
+
+<script src="js/config.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/offline.js"></script>
+<script>
+  var list = document.getElementById("list");
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function mb(n) { return n ? (n / 1048576).toFixed(1) + " MB" : ""; }
+
+  function space() {
+    Offline.usage().then(function (u) {
+      if (u && u.quota) document.getElementById("space").textContent = "Phone mein jagah: " + mb(u.usage) + " istemal, " + mb(u.quota - u.usage) + " baqi.";
+    });
+  }
+  document.getElementById("net").textContent = navigator.onLine ? "✅ Internet chal raha hai." : "📴 Internet nahi hai — save sirf internet ke saath ho sakta hai.";
+
+  function row(c) {
+    var d = mk("div", "item"), t = mk("div", "t");
+    t.appendChild(mk("div", null, c.title || c.id));
+    var st = mk("small", null, Offline.isSaved(c) ? "✓ Offline mehfooz hai" : "Abhi offline save nahi");
+    if (Offline.isSaved(c)) st.className = "tick";
+    t.appendChild(st);
+    var bar = mk("progress"); bar.max = 100; bar.value = 0; bar.style.display = "none"; t.appendChild(bar);
+    d.appendChild(t);
+
+    var save = mk("button", "btn sm primary", Offline.isSaved(c) ? "🔄 Dobara save" : "📥 Offline save");
+    save.addEventListener("click", function () {
+      save.disabled = true; bar.style.display = "block"; st.className = ""; st.textContent = "Save ho raha hai…";
+      Offline.save(c, function (done, total) { bar.value = Math.round(done / total * 100); }).then(function (r) {
+        st.className = "tick";
+        st.textContent = "✓ Mehfooz ho gaya" + (r.bytes ? " (" + mb(r.bytes) + ")" : "") + (r.external ? " — " + r.external + " bahar ke link wali file save nahi hui" : "");
+        bar.style.display = "none"; save.textContent = "🔄 Dobara save"; space();
+      }).catch(function (e) {
+        st.className = "err"; st.textContent = "Save nahi hua: " + (e.message || e) + " (internet check karein)"; bar.style.display = "none";
+      }).then(function () { save.disabled = false; });
+    });
+    d.appendChild(save);
+
+    var open = mk("a", "btn sm", "▶ Kholein"); open.href = "scan.html?c=" + encodeURIComponent(c.id); d.appendChild(open);
+    if (Offline.isSaved(c)) {
+      var del = mk("button", "btn sm", "🗑");
+      del.title = "Offline copy hatayen";
+      del.addEventListener("click", function () { Offline.remove(c).then(render); });
+      d.appendChild(del);
+    }
+    return d;
+  }
+
+  function render() {
+    list.innerHTML = "";
+    Memory.loadManifest().then(function (cs) {
+      if (!cs.length) { list.appendChild(mk("p", "note", "Abhi koi yaad maujood nahi.")); return; }
+      cs.forEach(function (c) { list.appendChild(row(c)); });
+    }).catch(function () { list.appendChild(mk("p", "note err", "Yaadon ki list load nahi hui. Internet check karein.")); });
+    space();
+  }
+  render();
+</script>
+</body>
+</html>

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Scan — HM29Live</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#060914">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -49,6 +52,7 @@
     <p class="note" style="margin:0 0 20px">Camera ko frame ki photo par rakhein. Pehchan hote hi video aur documents khul jayenge.</p>
     <button class="btn primary" id="startBtn">📷 Camera chalayein</button>
     <p class="note" id="startMsg"></p>
+    <p class="note"><a href="offline.html" style="text-decoration:underline">📥 Safar se pehle Offline save karein</a></p>
   </div>
 </div>
 
@@ -62,8 +66,9 @@
 </div>
 
 <script src="js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script src="js/pwa.js"></script>
+<script src="lib-aframe.js"></script>
+<script src="lib-mindar-image-aframe.js"></script>
 <script src="js/memory.js"></script>
 <script src="js/scan.js"></script>
 </body>

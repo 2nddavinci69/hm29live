@@ -7,6 +7,8 @@
 <meta name="description" content="HM29Live: kisi bhi photo ko scan karein aur video, PDF, documents aur yaadein live dekhein. Wedding, Birthday, Events, Expo aur mehfil-e-yaad ke liye.">
 <meta name="theme-color" content="#060914">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -22,6 +24,7 @@
       <a href="#how">Kaise kaam karta hai</a>
       <a href="#services">Services</a>
       <a href="#vault">Secret Wallet</a>
+      <a href="offline.html">Offline</a>
       <a href="#contact">Rabta</a>
       <a class="btn primary sm" href="scan.html">📷 Scan Karein</a>
     </nav>
@@ -67,6 +70,7 @@
         <div class="card rv"><div class="num">01</div><h3>Scan karein</h3><p>HM29Live kholein, camera ko frame ki tasveer ya QR par rakhein.</p></div>
         <div class="card rv"><div class="num">02</div><h3>Video chale</h3><p>Pehchan hote hi us yaad ki video, documents, PDF aur photos samne aa jate hain.</p></div>
         <div class="card rv"><div class="num">03</div><h3>Download aur share</h3><p>Camera band kar dein, video chalti rahe. Har file download ho sakti hai.</p></div>
+        <div class="card rv"><div class="num">★</div><h3>Offline bhi chale</h3><p>Safar (khaas kar Hajj/Umrah) se pehle yaad save karein. Signal na ho tab bhi video aur documents chalenge.</p></div>
       </div>
     </div>
   </section>
@@ -77,12 +81,13 @@
       <h2 class="title">Har khaas moqe ke liye <span class="gold">Digital Yaadein</span></h2>
       <p class="lead">Aap ki tasveer ya card ko zinda yaad bana dete hain.</p>
       <div class="grid sg">
-        <article class="svc rv" style="--img:url('images/services/wedding.jpg');--c1:#5b2a4d;--c2:#e8c468"><div class="in"><div class="ic">💍</div><h3>Wedding &amp; Valima</h3><p>Nikah, mehndi, barat aur valima ki video, album aur invitation ek scan mein.</p></div></article>
-        <article class="svc rv" style="--img:url('images/services/birthday.jpg');--c1:#7c5cff;--c2:#ff7bb0"><div class="in"><div class="ic">🎂</div><h3>Birthday</h3><p>Bachon aur bado ki salgirah ki yaadein, wishes aur video message.</p></div></article>
-        <article class="svc rv" style="--img:url('images/services/rip.jpg');--c1:#1b2540;--c2:#4a5a7a"><div class="in"><div class="ic">🕊️</div><h3>Marhoom / RIP Tribute</h3><p>Muhtaram shakhsiyat ki yaad mein ba-adab digital tribute: tasveeren, dua, zindagi ka safar.</p></div></article>
-        <article class="svc rv" style="--img:url('images/services/events.jpg');--c1:#0f766e;--c2:#7c5cff"><div class="in"><div class="ic">🎉</div><h3>Events</h3><p>Function, family gathering, corporate events ki live yaadgar.</p></div></article>
-        <article class="svc rv" style="--img:url('images/services/meetings.jpg');--c1:#1e3a8a;--c2:#2dd4bf"><div class="in"><div class="ic">🤝</div><h3>Meetings &amp; Conferences</h3><p>Presentation, minutes aur documents scan karte hi hazireen ke phone par.</p></div></article>
-        <article class="svc rv" style="--img:url('images/services/expo.jpg');--c1:#9a3412;--c2:#e8c468"><div class="in"><div class="ic">🏛️</div><h3>Expo &amp; Brand Ads</h3><p>Stall ke poster ko scan karwa kar product video, catalogue aur contact dikhayein.</p></div></article>
+        <article class="svc rv" style="--img:url('svc-wedding.jpg');--c1:#5b2a4d;--c2:#e8c468"><div class="in"><div class="ic">💍</div><h3>Wedding &amp; Valima</h3><p>Nikah, mehndi, barat aur valima ki video, album aur invitation ek scan mein.</p></div></article>
+        <article class="svc rv" style="--img:url('svc-birthday.jpg');--c1:#7c5cff;--c2:#ff7bb0"><div class="in"><div class="ic">🎂</div><h3>Birthday</h3><p>Bachon aur bado ki salgirah ki yaadein, wishes aur video message.</p></div></article>
+        <article class="svc rv" style="--img:url('svc-rip.jpg');--c1:#1b2540;--c2:#4a5a7a"><div class="in"><div class="ic">🕊️</div><h3>Marhoom / RIP Tribute</h3><p>Muhtaram shakhsiyat ki yaad mein ba-adab digital tribute: tasveeren, dua, zindagi ka safar.</p></div></article>
+        <article class="svc rv" style="--img:url('svc-events.jpg');--c1:#0f766e;--c2:#7c5cff"><div class="in"><div class="ic">🎉</div><h3>Events</h3><p>Function, family gathering, corporate events ki live yaadgar.</p></div></article>
+        <article class="svc rv" style="--img:url('svc-meetings.jpg');--c1:#1e3a8a;--c2:#2dd4bf"><div class="in"><div class="ic">🤝</div><h3>Meetings &amp; Conferences</h3><p>Presentation, minutes aur documents scan karte hi hazireen ke phone par.</p></div></article>
+        <article class="svc rv" style="--img:url('svc-expo.jpg');--c1:#9a3412;--c2:#e8c468"><div class="in"><div class="ic">🏛️</div><h3>Expo &amp; Brand Ads</h3><p>Stall ke poster ko scan karwa kar product video, catalogue aur contact dikhayein.</p></div></article>
+        <article class="svc rv" style="--img:url('svc-hajj.jpg');--c1:#0f5132;--c2:#e8c468"><div class="in"><div class="ic">🕋</div><h3>Hajj, Umrah &amp; Ziaraten Yaadein</h3><p>Safar aur ziaraton ki yaadgar, group ki rehnumai, dua cards aur wapsi ka istiqbal card. Offline bhi chalta hai.</p></div></article>
       </div>
     </div>
   </section>
@@ -132,6 +137,7 @@
 </footer>
 
 <script src="js/config.js"></script>
+<script src="js/pwa.js"></script>
 <script src="js/main.js"></script>
 <script>
   var c = document.getElementById("callbtn");
