@@ -19,6 +19,27 @@
         }
       ],
       "inAll": true
+    },
+    {
+      "id": "hm-0002",
+      "title": "hajj-2027",
+      "type": "Event",
+      "note": "hajj-2027",
+      "target": "clients/hm-0002-target.png",
+      "mind": "clients/hm-0002-target.mind",
+      "videos": [
+        {
+          "name": "hajj.mp4",
+          "url": "clients/hm-0002-hajj.mp4"
+        }
+      ],
+      "files": [
+        {
+          "name": "Hajj-Training-2026-Final-Phase-1_Compressed_v2.pdf",
+          "url": "clients/hm-0002-Hajj-Training-2026-Final-Phase-1_Compressed_v2.pdf"
+        }
+      ],
+      "inAll": true
     }
   ]
 }
