@@ -16,6 +16,8 @@
   body{overflow:hidden}
   #stage{position:fixed;inset:0;z-index:0;background:#000}
   #stage a-scene{position:absolute;inset:0}
+  /* Camera ki video ko poori screen par bharne dein (site ke aam max-width rule se na dabe) */
+  #stage video,body>video{max-width:none!important;max-height:none!important}
   .top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(rgba(6,9,20,.85),transparent)}
   .reticle{position:fixed;z-index:10;left:50%;top:44%;width:min(70vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);display:none;pointer-events:none}
   .reticle.on{display:block}
