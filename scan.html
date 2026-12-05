@@ -31,7 +31,7 @@
   .start .panel{max-width:420px;text-align:center}
   .start h1{font-size:1.9rem;margin:.4rem 0 .6rem}
   #status{position:fixed;z-index:12;left:0;right:0;bottom:22px;text-align:center;font-size:.95rem;padding:0 16px;text-shadow:0 2px 8px #000}
-  .sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:rgba(10,14,30,.97);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 18px 28px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(16px)}
+  .sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overflow-x:hidden;background:rgba(10,14,30,.97);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 18px 28px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(16px)}
   .sheet.open{transform:none}
   .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
