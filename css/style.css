@@ -130,3 +130,6 @@ option{color:#000}
 
 .file .btn{flex:none;white-space:nowrap}
 .thumbs{min-width:0}
+
+/* Hero: poster poora nazar aaye, is liye upar wali chhoti card chhupa di (poster mein phone pehle se hai) */
+.phone{display:none!important}
