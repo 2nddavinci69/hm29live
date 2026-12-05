@@ -36,10 +36,14 @@
   $("build").addEventListener("click", function () {
     var id = slug($("id").value), title = $("title").value.trim(), tf = $("target").files[0];
     if (!id || !title || !tf) { say("Client ID, title aur scan wali tasveer zaroori hain.", "err"); return; }
+    var mode = $("mode").value;
     var vfiles = Array.prototype.slice.call($("videos").files);
     var vurl = $("videoUrl").value.trim();
-    if (!vfiles.length && !vurl) { say("Kam az kam aik video file ya video link dein.", "err"); return; }
     var extras = Array.prototype.slice.call($("extras").files);
+    if (mode === "docs") { vfiles = []; vurl = ""; }   // sirf documents: video shamil nahi hogi
+    if (mode === "video") { extras = []; }              // sirf video: documents shamil nahi honge
+    if (mode !== "docs" && !vfiles.length && !vurl) { say("Is option ke liye kam az kam aik video file ya video link dein.", "err"); return; }
+    if (mode !== "video" && !extras.length) { say("Is option ke liye kam az kam aik PDF / photo / document chunein.", "err"); return; }
     var all = $("rebuildAll").checked;
     $("build").disabled = true;
     say("Tasveer scan ke liye tayar ki ja rahi hai… (thora waqt lag sakta hai)");
@@ -57,7 +61,7 @@
       if (vurl) videos.push({ name: "Video", url: vurl });
       var files = extras.map(function (f) { var n = pre + safeName(f.name); zip.file(dir + n, f); return { name: f.name, url: dir + n }; });
       newEntry = { id: id, title: title, type: $("type").value, note: $("note").value.trim() || undefined,
-                   target: dir + pre + "target." + ext, mind: dir + pre + "target.mind", videos: videos, files: files, inAll: true };
+                   target: dir + pre + "target." + ext, mind: dir + pre + "target.mind", mode: mode, videos: videos, files: files, inAll: true };
       manifest.clients = (manifest.clients || []).filter(function (c) { return c.id !== id; });
       manifest.clients.push(newEntry);
       return fileImg(tf);

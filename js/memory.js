@@ -36,7 +36,9 @@ window.Memory = (function () {
     if (c.note) head.appendChild(el("p", "note", c.note));
     box.appendChild(head);
 
-    var vids = [].concat(c.videos || c.video || []);
+    // mode: "both" (video + docs, default) | "video" (sirf video) | "docs" (sirf PDF/photos/documents)
+    var mode = c.mode === "video" || c.mode === "docs" ? c.mode : "both";
+    var vids = mode === "docs" ? [] : [].concat(c.videos || c.video || []);
     var firstVideo = null;
     vids.forEach(function (v) {
       var url = typeof v === "string" ? v : v.url;
@@ -47,7 +49,7 @@ window.Memory = (function () {
       if (!firstVideo) firstVideo = vd;
     });
 
-    var files = (c.files || []).map(function (f) { f.type = typeOf(f); return f; });
+    var files = (mode === "video" ? [] : (c.files || [])).map(function (f) { f.type = typeOf(f); return f; });
     vids.forEach(function (v) {
       var url = typeof v === "string" ? v : v.url;
       files.unshift({ name: (typeof v === "object" && v.name) || "Video download", url: url, type: "video" });

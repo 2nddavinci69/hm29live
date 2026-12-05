@@ -5,8 +5,8 @@ window.Offline = (function () {
 
   function urlsOf(c) {
     var u = [c.mind, c.target, c.poster];
-    [].concat(c.videos || c.video || []).forEach(function (v) { u.push(typeof v === "string" ? v : v.url); });
-    (c.files || []).forEach(function (f) { u.push(f.url); });
+    if (c.mode !== "docs") [].concat(c.videos || c.video || []).forEach(function (v) { u.push(typeof v === "string" ? v : v.url); });
+    if (c.mode !== "video") (c.files || []).forEach(function (f) { u.push(f.url); });
     return u.filter(Boolean);
   }
   function isExternal(u) { return /^https?:\/\//i.test(u) && u.indexOf(location.origin) !== 0; }
