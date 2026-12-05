@@ -43,9 +43,10 @@ section{padding:90px 0}
 .stats b{display:block;font-size:1.6rem;color:#fff;font-family:'Playfair Display',serif}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:120px}}
 
-.scene{position:relative;height:460px;display:grid;place-items:center}
-.frame{position:relative;width:270px;height:340px;border-radius:14px;padding:12px;background:linear-gradient(145deg,#f7e3a1,#b8892b 55%,#6b4d12);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 80px rgba(232,196,104,.2);animation:float 6s ease-in-out infinite;transform:rotate(-4deg)}
-.frame .photo{width:100%;height:100%;border-radius:6px;background:radial-gradient(circle at 50% 38%,#ffd9b8 0 14%,transparent 15%),radial-gradient(ellipse at 50% 82%,#7c5cff 0 34%,transparent 35%),linear-gradient(160deg,#2b3566,#5b3a7a 60%,#c9708a);position:relative;overflow:hidden}
+.scene{position:relative;height:560px;display:grid;place-items:center}
+.frame{position:relative;width:250px;border-radius:14px;padding:12px;background:linear-gradient(145deg,#f7e3a1,#b8892b 55%,#6b4d12);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 80px rgba(232,196,104,.2);animation:float 6s ease-in-out infinite;transform:rotate(-4deg)}
+.frame .photo{width:100%;aspect-ratio:941/1672;border-radius:6px;background:#0a0f20;position:relative;overflow:hidden}
+.frame .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .frame .photo::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--teal);box-shadow:0 0 18px 6px rgba(45,212,191,.7);animation:scan 2.8s ease-in-out infinite}
 @keyframes scan{0%{top:0}50%{top:calc(100% - 3px)}100%{top:0}}
 @keyframes float{50%{transform:rotate(-4deg) translateY(-16px)}}
@@ -59,7 +60,7 @@ section{padding:90px 0}
 .phone .vid{height:96px;border-radius:12px;background:linear-gradient(135deg,#7c5cff,#2dd4bf);display:grid;place-items:center;font-size:1.8rem}
 .phone p{font-size:.72rem;color:var(--mute);margin-top:8px}
 .chip{display:inline-block;margin:6px 4px 0 0;padding:3px 9px;border-radius:99px;font-size:.66rem;background:rgba(232,196,104,.14);color:var(--gold)}
-@media(max-width:560px){.scene{height:420px}.phone{width:165px}}
+@media(max-width:560px){.scene{height:520px}.phone{width:150px}.frame{width:220px}}
 
 /* steps / cards */
 .grid{display:grid;gap:22px;margin-top:44px}
