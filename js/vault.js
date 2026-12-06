@@ -1,7 +1,8 @@
-// HM29Live Secret Wallet — PIN-protected, encrypted in the browser (PBKDF2 -> AES-GCM-256).
+// MemorixLive Secret Wallet — PIN-protected, encrypted in the browser (PBKDF2 -> AES-GCM-256).
 // Nothing leaves the device. Metadata (title, category, file name) is encrypted too.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var T = function (k, r, v) { return window.I18N ? I18N.t(k, r, v) : r; };
   var enc = new TextEncoder(), dec = new TextDecoder();
   var DB = "hm29live-vault", ST = "items", ITER = 310000;
   var key = null, idleTimer = null;
@@ -53,8 +54,8 @@
   // ---- setup / unlock
   $("doSetup").addEventListener("click", function () {
     var p1 = $("pin1").value, p2 = $("pin2").value, m = $("setupMsg");
-    if (p1.length < 6) { m.textContent = "PIN kam az kam 6 digits ka ho."; m.className = "note err"; return; }
-    if (p1 !== p2) { m.textContent = "Dono PIN barabar nahi."; m.className = "note err"; return; }
+    if (p1.length < 6) { m.textContent = T("va.short", "PIN kam az kam 6 digits ka ho."); m.className = "note err"; return; }
+    if (p1 !== p2) { m.textContent = T("va.nomatch", "Dono PIN barabar nahi."); m.className = "note err"; return; }
     var salt = crypto.getRandomValues(new Uint8Array(16));
     derive(p1, salt).then(function (k) {
       key = k; return encrypt(enc.encode("HMLIVE-OK"));
@@ -63,13 +64,13 @@
       localStorage.setItem("hm_check", JSON.stringify({ iv: b64(c.iv), ct: b64(c.ct) }));
       $("pin1").value = $("pin2").value = "";
       enter();
-    }).catch(function () { m.textContent = "Wallet nahi ban saka."; m.className = "note err"; });
+    }).catch(function () { m.textContent = T("va.cantMake", "Wallet nahi ban saka."); m.className = "note err"; });
   });
 
   var fails = 0, blockedUntil = 0;
   function tryUnlock() {
     var m = $("unlockMsg"), now = Date.now();
-    if (now < blockedUntil) { m.textContent = "Thora intezar karein (" + Math.ceil((blockedUntil - now) / 1000) + "s)."; m.className = "note err"; return; }
+    if (now < blockedUntil) { m.textContent = T("va.wait", "Thora intezar karein ({s}s).", { s: Math.ceil((blockedUntil - now) / 1000) }); m.className = "note err"; return; }
     var salt = unb64(localStorage.getItem("hm_salt")), chk = JSON.parse(localStorage.getItem("hm_check"));
     derive($("pin").value, salt).then(function (k) {
       key = k;
@@ -80,7 +81,7 @@
     }).catch(function () {
       key = null; fails++;
       blockedUntil = Date.now() + Math.min(60, fails * fails) * 1000;
-      m.textContent = "Ghalat PIN."; m.className = "note err";
+      m.textContent = T("va.wrong", "Ghalat PIN."); m.className = "note err";
     });
   }
   $("doUnlock").addEventListener("click", tryUnlock);
@@ -88,7 +89,7 @@
 
   $("reset").addEventListener("click", function (e) {
     e.preventDefault();
-    if (!confirm("Wallet ka SAARA data hamesha ke liye delete ho jayega. Pakka?")) return;
+    if (!confirm(T("va.confirmReset", "Wallet ka SAARA data hamesha ke liye delete ho jayega. Pakka?"))) return;
     store("readwrite", function (s) { return s.clear(); }).then(function () {
       localStorage.removeItem("hm_salt"); localStorage.removeItem("hm_check"); init();
     });
@@ -99,7 +100,7 @@
   // ---- items
   $("save").addEventListener("click", function () {
     var title = $("itTitle").value.trim(), note = $("itNote").value, f = $("itFile").files[0], m = $("saveMsg");
-    if (!title || (!note && !f)) { m.textContent = "Naam aur note ya file zaroori hai."; m.className = "note err"; return; }
+    if (!title || (!note && !f)) { m.textContent = T("va.need", "Naam aur note ya file zaroori hai."); m.className = "note err"; return; }
     armIdle();
     var metaBase = { title: title, cat: $("itCat").value, created: Date.now(), note: !f };
     var dataP = f ? f.arrayBuffer().then(function (b) { metaBase.name = f.name; metaBase.mime = f.type; metaBase.size = f.size; return b; })
@@ -111,8 +112,8 @@
       return store("readwrite", function (s) { return s.put(rec); });
     }).then(function () {
       $("itTitle").value = ""; $("itNote").value = ""; $("itFile").value = "";
-      m.textContent = "Mehfooz ho gaya ✅"; m.className = "note ok"; render();
-    }).catch(function () { m.textContent = "Save nahi ho saka."; m.className = "note err"; });
+      m.textContent = T("va.saved", "Mehfooz ho gaya ✅"); m.className = "note ok"; render();
+    }).catch(function () { m.textContent = T("va.savefail", "Save nahi ho saka."); m.className = "note err"; });
   });
   $("lockNow").addEventListener("click", lock);
 
@@ -120,7 +121,7 @@
     var box = $("list"); box.innerHTML = "";
     store("readonly", function (s) { return s.getAll(); }).then(function (rows) {
       rows = rows || [];
-      if (!rows.length) { var p = document.createElement("p"); p.className = "note"; p.textContent = "Abhi kuch mehfooz nahi."; box.appendChild(p); return; }
+      if (!rows.length) { var p = document.createElement("p"); p.className = "note"; p.textContent = T("va.none", "Abhi kuch mehfooz nahi."); box.appendChild(p); return; }
       return Promise.all(rows.map(function (r) {
         return decrypt(r.meta).then(function (mb) { return { r: r, m: JSON.parse(dec.decode(mb)) }; });
       })).then(function (items) {
@@ -137,7 +138,7 @@
     t.appendChild(mk("div", null, (m.note ? "📝 " : "📎 ") + m.title));
     t.appendChild(mk("small", null, m.cat + " • " + new Date(m.created).toLocaleDateString()));
     d.appendChild(t);
-    var open = mk("button", "btn sm", m.note ? "Parhein" : "⬇ Kholein");
+    var open = mk("button", "btn sm", m.note ? T("va.read", "Parhein") : T("va.openf", "⬇ Kholein"));
     open.addEventListener("click", function () {
       armIdle();
       decrypt(r.data).then(function (bytes) {
@@ -151,7 +152,7 @@
     });
     var del = mk("button", "btn sm", "🗑");
     del.addEventListener("click", function () {
-      if (!confirm("Yeh cheez delete karein?")) return;
+      if (!confirm(T("va.confirmDel", "Yeh cheez delete karein?"))) return;
       store("readwrite", function (s) { return s.delete(r.id); }).then(render);
     });
     d.appendChild(open); d.appendChild(del);

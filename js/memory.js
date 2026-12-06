@@ -12,6 +12,8 @@ window.Memory = (function () {
   };
   var ICON = { video: "🎬", image: "🖼️", pdf: "📕", doc: "📄", sheet: "📊", slide: "📽️", audio: "🎵", file: "📎" };
 
+  function T(k, r) { return window.I18N ? I18N.t(k, r) : r; }
+
   function typeOf(f) {
     if (f.type) return f.type;
     var m = (f.url || "").split("?")[0].split(".").pop().toLowerCase();
@@ -32,7 +34,7 @@ window.Memory = (function () {
     var box = el("div", "mem");
     var head = el("div");
     if (c.type) head.appendChild(el("span", "badge", c.type));
-    head.appendChild(el("h2", null, c.title || "Yaad"));
+    head.appendChild(el("h2", null, c.title || T("m.default", "Yaad")));
     if (c.note) head.appendChild(el("p", "note", c.note));
     box.appendChild(head);
 
@@ -52,7 +54,7 @@ window.Memory = (function () {
     var files = (mode === "video" ? [] : (c.files || [])).map(function (f) { f.type = typeOf(f); return f; });
     vids.forEach(function (v) {
       var url = typeof v === "string" ? v : v.url;
-      files.unshift({ name: (typeof v === "object" && v.name) || "Video download", url: url, type: "video" });
+      files.unshift({ name: (typeof v === "object" && v.name) || T("m.vdl", "Video download"), url: url, type: "video" });
     });
 
     var imgs = files.filter(function (f) { return f.type === "image"; });
@@ -74,8 +76,8 @@ window.Memory = (function () {
         if (!ext || ext.length > 4 || /[^A-Z0-9]/.test(ext)) ext = "FILE";
         row.appendChild(el("span", "ficon sm ficon-" + (f.type || "file"), ext));
         row.appendChild(el("span", "fn", fname(f)));
-        var view = el("a", "btn sm", "Dekhein"); view.href = f.url; view.target = "_blank"; view.rel = "noopener";
-        var dl = el("a", "btn sm primary", "⬇ Download"); dl.href = f.url; dl.setAttribute("download", fname(f));
+        var view = el("a", "btn sm", T("m.view", "Dekhein")); view.href = f.url; view.target = "_blank"; view.rel = "noopener";
+        var dl = el("a", "btn sm primary", T("m.dl", "⬇ Download")); dl.href = f.url; dl.setAttribute("download", fname(f));
         row.appendChild(view); row.appendChild(dl);
         list.appendChild(row);
       });

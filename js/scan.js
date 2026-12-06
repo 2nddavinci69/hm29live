@@ -1,8 +1,9 @@
-// HM29Live — scanner. Uses MindAR image tracking.
+// MemorixLive — scanner. Uses MindAR image tracking.
 // scan.html            -> scans against clients/all.mind (every registered memory)
 // scan.html?c=<id>     -> scans only that client's clients/<id>/target.mind
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var T = function (k, r) { return window.I18N ? I18N.t(k, r) : r; };
   var stage = $("stage"), startEl = $("start"), statusEl = $("status"), sheet = $("sheet"),
       reticle = $("reticle"), startMsg = $("startMsg");
   var params = new URLSearchParams(location.search);
@@ -15,12 +16,12 @@
       var cid = params.get("c");
       if (cid) {
         var c = clients.filter(function (x) { return x.id === cid; })[0];
-        if (!c) throw new Error("Yeh yaad nahi mili (" + cid + ").");
+        if (!c) throw new Error(T("sc.nomem", "Yeh yaad nahi mili") + " (" + cid + ").");
         list = [c]; mindSrc = c.mind;
       } else {
         list = clients.filter(function (x) { return x.inAll !== false; });
         mindSrc = "clients/all.mind";
-        if (!list.length) throw new Error("Abhi koi yaad register nahi hui. Admin se pehli yaad add karein.");
+        if (!list.length) throw new Error(T("sc.none", "Abhi koi yaad register nahi hui. Admin se pehli yaad add karein."));
       }
     });
   }
@@ -37,12 +38,12 @@
       t.addEventListener("targetFound", function () { found(c); });
     });
     var scene = stage.querySelector("a-scene");
-    scene.addEventListener("arReady", function () { reticle.classList.add("on"); say("Camera ko tasveer par rakhein…"); });
-    scene.addEventListener("arError", function () { say("Camera shuru nahi ho saka. Permission check karein.", "err"); });
+    scene.addEventListener("arReady", function () { reticle.classList.add("on"); say(T("sc.aim", "Camera ko tasveer par rakhein…")); });
+    scene.addEventListener("arError", function () { say(T("sc.camfail", "Camera shuru nahi ho saka. Permission check karein."), "err"); });
     running = true;
     setTimeout(function () {
       if (running && !reticle.classList.contains("on") && !opened) {
-        say("Camera shuru nahi hua. Browser mein camera ki ijazat (Allow) dein aur page dobara kholein.", "err");
+        say(T("sc.camslow", "Camera shuru nahi hua. Browser mein camera ki ijazat (Allow) dein aur page dobara kholein."), "err");
       }
     }, 20000);
   }
@@ -60,7 +61,7 @@
     };
     if (params.get("keep")) { show(); return; }
     // Pehle camera band (phone halka ho jata hai), phir video shuru: is se video ruk ruk kar nahi chalti.
-    say("Mil gayi! Video tayar ho rahi hai…", "ok");
+    say(T("sc.found", "Mil gayi! Video tayar ho rahi hai…"), "ok");
     setTimeout(function () {
       stopCamera();
       setTimeout(show, 500);
@@ -84,20 +85,20 @@
     sheet.classList.remove("open");
     var v = document.querySelector("#memory video"); if (v) v.pause();
     opened = null;
-    if (!running) { buildScene(); say("Camera chal raha hai…"); } else { reticle.classList.add("on"); say("Agli tasveer scan karein…"); }
+    if (!running) { buildScene(); say(T("sc.running", "Camera chal raha hai…")); } else { reticle.classList.add("on"); say(T("sc.next", "Agli tasveer scan karein…")); }
   }
 
   $("startBtn").addEventListener("click", function () {
     if (!window.AFRAME || !window.MINDAR) {
-      startMsg.textContent = "Scanner ki libraries load nahi huin. Internet check karke page dobara kholein.";
+      startMsg.textContent = T("sc.nolib", "Scanner ki libraries load nahi huin. Internet check karke page dobara kholein.");
       startMsg.className = "note err"; return;
     }
-    startMsg.textContent = "Taiyari ho rahi hai…";
+    startMsg.textContent = T("sc.prep", "Taiyari ho rahi hai…");
     resolveMind().then(function () {
       startEl.style.display = "none";
       buildScene();
-      say("Camera shuru ho raha hai…");
-    }).catch(function (e) { startMsg.textContent = e.message || "Koi masla aa gaya."; startMsg.className = "note err"; });
+      say(T("sc.starting", "Camera shuru ho raha hai…"));
+    }).catch(function (e) { startMsg.textContent = e.message || T("sc.err", "Koi masla aa gaya."); startMsg.className = "note err"; });
   });
   $("stopCam").addEventListener("click", stopCamera);
   $("again").addEventListener("click", scanAgain);
