@@ -1,4 +1,4 @@
-// HM29Live — memory viewer: video + documents + PDFs + photos, all downloadable.
+// MemorixLive — memory viewer: video + documents + PDFs + photos, all downloadable.
 // Used by scan.html (after a scan) and m.html (QR / direct link).
 window.Memory = (function () {
   var EXT = {
@@ -70,7 +70,9 @@ window.Memory = (function () {
       var list = el("div", "files");
       files.forEach(function (f) {
         var row = el("div", "file");
-        row.appendChild(el("span", "fi", ICON[f.type] || ICON.file));
+        var ext = (f.name || f.url || "").split("?")[0].split(".").pop().toUpperCase().slice(0, 4);
+        if (!ext || ext.length > 4 || /[^A-Z0-9]/.test(ext)) ext = "FILE";
+        row.appendChild(el("span", "ficon sm ficon-" + (f.type || "file"), ext));
         row.appendChild(el("span", "fn", fname(f)));
         var view = el("a", "btn sm", "Dekhein"); view.href = f.url; view.target = "_blank"; view.rel = "noopener";
         var dl = el("a", "btn sm primary", "⬇ Download"); dl.href = f.url; dl.setAttribute("download", fname(f));
