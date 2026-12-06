@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="t.card">Mushtaque Ahmed Rajput — Digital Visiting Card | MemorixLive</title>
+<meta name="description" content="Mushtaque Ahmed Rajput — Digital Memories Creator. Scan the Memory. Watch it Live.">
+<meta property="og:title" content="Mushtaque Ahmed Rajput — Digital Memories Creator">
+<meta property="og:description" content="MemorixLive: photo scan karein, yaad live dekhein.">
+<meta property="og:image" content="https://memorixlive.com/logo-full.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060914;--line:rgba(255,255,255,.12);--gold:#e8c468;--text:#eef1fb;--mute:#97a0bd}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:22px 16px;background:radial-gradient(1200px 600px at 50% -10%,#1b2250 0%,var(--bg) 60%);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+[data-lang=ur] body{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;line-height:2}
+.card{width:100%;max-width:420px;border:1px solid var(--line);border-radius:26px;padding:26px 22px 22px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(232,196,104,.12) inset;text-align:center;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.logo{width:min(250px,75%);height:auto;display:block;margin:2px auto 14px;filter:drop-shadow(0 6px 22px rgba(232,196,104,.25))}
+h1{font:700 1.55rem/1.25 'Playfair Display',serif;color:#fff;letter-spacing:.01em}
+[data-lang=ur] h1{font-family:'Noto Nastaliq Urdu',serif;line-height:1.9}
+.role{color:var(--gold);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;margin-top:4px}
+[data-lang=ur] .role{letter-spacing:0;font-size:.9rem}
+.tag{color:var(--mute);margin:12px 0 18px;font-size:.95rem}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:600 .92rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+[data-lang=ur] .b{font-family:'Noto Nastaliq Urdu',serif;line-height:1.7}
+.b.p{background:linear-gradient(135deg,#f7e3a1,var(--gold),#c99a35);color:#1a1405;border-color:transparent}
+.b.w{background:#25d366;color:#052b12;border-color:transparent}
+.b.full{grid-column:1/-1}
+.num{margin:16px 0 4px;font-size:1.2rem;font-weight:600;color:#fff;direction:ltr}
+.web{color:var(--gold);font-weight:600;text-decoration:none;direction:ltr;display:inline-block}
+h2{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:20px 0 10px}
+[data-lang=ur] h2{letter-spacing:0;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:#dfe4f5;background:rgba(255,255,255,.04)}
+[data-lang=ur] .chips span{font-size:.9rem;line-height:1.9}
+canvas#qr{background:#fff;border-radius:14px;padding:8px;margin-top:4px;width:150px!important;height:150px!important}
+.qrn{color:var(--mute);font-size:.82rem;margin-top:8px}
+.langsw{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.04);justify-content:center;width:max-content;margin:0 auto 14px}
+.langsw button{background:none;border:0;color:var(--mute);font:600 .78rem/1 Inter,system-ui,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}
+.langsw button.on{background:linear-gradient(135deg,var(--gold),#c9a24a);color:#1a1405}
+.langsw button[data-l=ur]{font-family:'Noto Nastaliq Urdu',serif;line-height:1.4;padding:4px 11px}
+.foot{margin-top:16px;color:#6e7794;font-size:.75rem}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="langsw"></div>
+  <img class="logo" src="logo-full.png?v=27" alt="MemorixLive" width="480" height="148">
+  <h1>Mushtaque Ahmed Rajput</h1>
+  <p class="role" data-i18n="cd.role">Digital Memories Creator</p>
+  <p class="tag" data-i18n="cd.tag">Tasveer scan karein, yaad live dekhein — video, PDF aur photos ek scan mein.</p>
+
+  <div class="acts">
+    <a class="b p" id="call" href="tel:+923212100966" data-i18n="cd.call">📞 Call karein</a>
+    <a class="b w" id="wa" href="#" data-i18n="cd.wa">💬 WhatsApp</a>
+    <button class="b" id="save" data-i18n="cd.save">👤 Contact save karein</button>
+    <button class="b" id="share" data-i18n="cd.share">🔗 Share karein</button>
+    <a class="b full" href="scan.html" data-i18n="cd.scan">📷 Demo: tasveer scan karke dekhein</a>
+  </div>
+
+  <p class="num">+92-321-2100966</p>
+  <a class="web" href="https://memorixlive.com">memorixlive.com</a>
+
+  <h2 data-i18n="cd.svc">Hamari Services</h2>
+  <div class="chips">
+    <span data-i18n="cd.s1">Hajj / Umrah / Ziaraten</span>
+    <span data-i18n="cd.s2">Shadi &amp; Valima</span>
+    <span data-i18n="cd.s3">Birthday</span>
+    <span data-i18n="cd.s4">RIP Tribute</span>
+    <span data-i18n="cd.s5">Events</span>
+    <span data-i18n="cd.s6">Meetings</span>
+    <span data-i18n="cd.s7">Expo / Brand Ads</span>
+    <span data-i18n="cd.s8">Tour / Picnic</span>
+  </div>
+
+  <h2 data-i18n="cd.qr">Is card ka QR</h2>
+  <canvas id="qr" width="150" height="150"></canvas>
+  <p class="qrn" data-i18n="cd.qrn">Kisi ko dikhayen, woh scan kar ke card khol le ga.</p>
+  <p class="foot">© <span id="yr"></span> MemorixLive</p>
+</main>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/license.js"></script>
+<script src="qrcode.min.js"></script>
+<script>
+  var $ = function (i) { return document.getElementById(i); };
+  var HMc = window.HM || {};
+  var phone = "+92-321-2100966", wa = HMc.whatsapp || "923212100966";
+  $("yr").textContent = new Date().getFullYear();
+  var url = "https://memorixlive.com/card.html";
+  $("wa").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Assalam o Alaikum, mujhe MemorixLive ke baare mein maloomat chahiye.");
+  try { QRCode.toCanvas($("qr"), url, { width: 150, margin: 1 }); } catch (e) { $("qr").style.display = "none"; }
+  $("save").addEventListener("click", function () {
+    var v = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Mushtaque Ahmed Rajput\r\nN:Rajput;Mushtaque Ahmed;;;\r\nORG:MemorixLive\r\nTITLE:Digital Memories Creator\r\nTEL;TYPE=CELL,VOICE:" + phone + "\r\nURL:https://memorixlive.com\r\nNOTE:Scan the Memory. Watch it Live.\r\nEND:VCARD\r\n";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" }));
+    a.download = "Mushtaque-Ahmed-Rajput.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("share").addEventListener("click", function () {
+    var data = { title: "Mushtaque Ahmed Rajput — MemorixLive", text: "Digital Memories Creator — MemorixLive", url: url };
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { $("share").textContent = "✓ Link copy ho gaya"; }); }
+    else { prompt("Link copy karein:", url); }
+  });
+</script>
+</body>
+</html>
