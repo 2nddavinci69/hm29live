@@ -186,6 +186,26 @@
   a("lic.p", "یہ سروس دوبارہ چلانے کے لیے ممورکس لائیو سے رابطہ کریں۔", "Please contact MemorixLive to reactivate this service.");
   a("lic.soon", "لائسنس جلد ختم ہو رہا ہے — باقی دن", "License expires soon — days left");
 
+  a("t.card", "مشتاق احمد راجپوت — ڈیجیٹل وزٹنگ کارڈ | ممورکس لائیو", "Mushtaque Ahmed Rajput — Digital Visiting Card | MemorixLive");
+  a("cd.role", "ڈیجیٹل میموریز کریٹر", "Digital Memories Creator");
+  a("cd.tag", "تصویر اسکین کریں، یاد لائیو دیکھیں — ویڈیو، پی ڈی ایف اور تصاویر ایک اسکین میں۔", "Scan the photo, watch the memory live — video, PDFs and photos in one scan.");
+  a("cd.call", "📞 کال کریں", "📞 Call");
+  a("cd.wa", "💬 واٹس ایپ", "💬 WhatsApp");
+  a("cd.save", "👤 کانٹیکٹ سیو کریں", "👤 Save contact");
+  a("cd.share", "🔗 شیئر کریں", "🔗 Share");
+  a("cd.scan", "📷 ڈیمو: تصویر اسکین کر کے دیکھیں", "📷 Demo: scan a photo and see");
+  a("cd.svc", "ہماری خدمات", "Our Services");
+  a("cd.s1", "حج / عمرہ / زیارات", "Hajj / Umrah / Ziaraten");
+  a("cd.s2", "شادی اور ولیمہ", "Wedding & Valima");
+  a("cd.s3", "سالگرہ", "Birthday");
+  a("cd.s4", "آر آئی پی خراجِ عقیدت", "RIP Tribute");
+  a("cd.s5", "تقریبات", "Events");
+  a("cd.s6", "میٹنگز", "Meetings");
+  a("cd.s7", "ایکسپو / برانڈ اشتہارات", "Expo / Brand Ads");
+  a("cd.s8", "ٹور / پکنک", "Tour / Picnic");
+  a("cd.qr", "اس کارڈ کا کیو آر", "QR of this card");
+  a("cd.qrn", "کسی کو دکھائیں، وہ اسکین کر کے کارڈ کھول لے گا۔", "Show it to anyone — they scan it and open this card.");
+
   function t(k, roman, vars) {
     var s = roman;
     if (L !== "roman" && D[L][k] != null) s = D[L][k];
