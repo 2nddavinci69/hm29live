@@ -1,6 +1,6 @@
 // MemorixLive service worker — website aur mehfooz ki hui yaadein bina internet ke chalane ke liye.
 var V = "hm29-v1", OFF = "hm29-offline-v1";
-var SHELL = ["./", "index.html", "scan.html", "m.html", "vault.html", "offline.html", "css/style.css", "js/config.js", "js/i18n.js", "js/main.js",
+var SHELL = ["./", "index.html", "scan.html", "m.html", "vault.html", "offline.html", "css/style.css", "js/config.js", "js/i18n.js", "js/license.js", "js/main.js",
   "js/memory.js", "js/scan.js", "js/pwa.js", "js/offline.js", "js/vault.js", "logo.svg", "logo-full.png", "lib-aframe.js", "lib-mindar-image-aframe.js",
   "manifest.json", "icon-192.png", "clients/index.json"];
 
