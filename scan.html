@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Scan — MemorixLive</title>
+<title data-i18n="t.scan">Scan — MemorixLive</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#060914">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=26">
 <style>
   body{overflow:hidden}
   #stage{position:fixed;inset:0;z-index:0;background:#000}
@@ -40,7 +40,7 @@
 <body>
 <div class="top">
   <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>Memorix</b><i>Live</i></span></a>
-  <a class="btn sm" href="index.html">✕ Band</a>
+  <a class="btn sm" href="index.html" data-i18n="nav.close">✕ Band</a>
 </div>
 
 <div id="stage"></div>
@@ -49,25 +49,27 @@
 
 <div class="start" id="start">
   <div class="panel">
-    <span class="eyebrow">MemorixLive Scanner</span>
-    <h1>Tasveer ko <span class="gold">scan</span> karein</h1>
-    <p class="note" style="margin:0 0 20px">Camera ko frame ki photo par rakhein. Pehchan hote hi video aur documents khul jayenge.</p>
-    <button class="btn primary" id="startBtn">📷 Camera chalayein</button>
+    <span class="eyebrow" data-i18n="sc.eyebrow">MemorixLive Scanner</span>
+    <h1 data-i18n-html="sc.h1">Tasveer ko <span class="gold">scan</span> karein</h1>
+    <p class="note" style="margin:0 0 20px" data-i18n="sc.note">Camera ko frame ki photo par rakhein. Pehchan hote hi video aur documents khul jayenge.</p>
+    <button class="btn primary" id="startBtn" data-i18n="sc.start">📷 Camera chalayein</button>
     <p class="note" id="startMsg"></p>
-    <p class="note"><a href="offline.html" style="text-decoration:underline">📥 Safar se pehle Offline save karein</a></p>
+    <div id="langsw" style="display:flex;justify-content:center;margin:6px 0 10px"></div>
+    <p class="note"><a href="offline.html" style="text-decoration:underline" data-i18n="sc.off">📥 Safar se pehle Offline save karein</a></p>
   </div>
 </div>
 
 <div class="sheet" id="sheet">
   <div class="grab"></div>
   <div class="actions">
-    <button class="btn sm" id="stopCam">📷 Camera band karein (video chalti rahegi)</button>
-    <button class="btn sm primary" id="again">🔄 Dobara scan</button>
+    <button class="btn sm" id="stopCam" data-i18n="sc.stop">📷 Camera band karein (video chalti rahegi)</button>
+    <button class="btn sm primary" id="again" data-i18n="sc.again">🔄 Dobara scan</button>
   </div>
   <div id="memory"></div>
 </div>
 
 <script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/pwa.js"></script>
 <script src="lib-aframe.js"></script>
 <script src="lib-mindar-image-aframe.js"></script>

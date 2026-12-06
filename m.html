@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yaad — MemorixLive</title>
+<title data-i18n="t.m">Yaad — MemorixLive</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#060914">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>Memorix</b><i>Live</i></span></a>
-  <a class="btn primary sm" href="scan.html">📷 Scan</a>
+  <a class="btn primary sm" href="scan.html" data-i18n="nav.scan">📷 Scan</a>
 </div></header>
 <main class="page"><div class="wrap" style="max-width:760px">
-  <div class="panel" id="root"><p class="note">Yaad load ho rahi hai…</p></div>
+  <div class="panel" id="root"><p class="note" data-i18n="m.loading">Yaad load ho rahi hai…</p></div>
   <p class="note" style="text-align:center;margin-top:20px"><span data-hm="owner"></span> — <span data-hm="role"></span></p>
 </div></main>
 <script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/pwa.js"></script>
 <script src="js/main.js"></script>
 <script src="js/memory.js"></script>
@@ -32,12 +33,12 @@
   if (!qs.get("view")) { location.replace("scan.html" + (id ? "?c=" + encodeURIComponent(id) : "")); }
   else Memory.loadManifest().then(function (cs) {
     var c = cs.filter(function (x) { return x.id === id; })[0];
-    if (!c) throw new Error("Yeh yaad nahi mili.");
+    if (!c) throw new Error(I18N.t("m.notfound","Yeh yaad nahi mili."));
     document.title = c.title + " — MemorixLive";
     Memory.open(c, document.getElementById("root"), { autoplay: false });
   }).catch(function (e) {
     document.getElementById("root").innerHTML = "";
-    var p = document.createElement("p"); p.className = "note err"; p.textContent = e.message || "Load nahi ho saki."; document.getElementById("root").appendChild(p);
+    var p = document.createElement("p"); p.className = "note err"; p.textContent = e.message || I18N.t("m.loadfail","Load nahi ho saki."); document.getElementById("root").appendChild(p);
   });
 </script>
 </body>

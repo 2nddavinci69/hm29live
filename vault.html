@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Secret Wallet — MemorixLive</title>
+<title data-i18n="t.vault">Secret Wallet — MemorixLive</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#060914">
@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=26">
 <style>
   .item{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:rgba(255,255,255,.04);flex-wrap:wrap}
   .item .t{flex:1;min-width:160px}
@@ -27,57 +27,58 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>Memorix</b><i>Live</i></span></a>
-  <a class="btn sm" href="index.html">Home</a>
+  <a class="btn sm" href="index.html" data-i18n="nav.home">Home</a>
 </div></header>
 
 <main class="page"><div class="wrap" style="max-width:720px">
-  <span class="eyebrow">Secret Wallet</span>
-  <h1 class="title">Aap ka <span class="gold">mehfooz</span> wallet 🔐</h1>
+  <span class="eyebrow" data-i18n="va.eyebrow">Secret Wallet</span>
+  <h1 class="title" data-i18n-html="va.title">Aap ka <span class="gold">mehfooz</span> wallet 🔐</h1>
 
   <div class="panel hide" id="setup">
-    <h3>Pehli dafa PIN banayein</h3>
-    <p class="note">Kam az kam 6 digits. <b>PIN bhool gaye to data wapas nahi aa sakta</b> — koi bhi (MemorixLive samet) isay khol nahi sakta.</p>
-    <label>Naya PIN</label><input id="pin1" type="password" inputmode="numeric" class="pin" autocomplete="new-password">
-    <label>PIN dobara</label><input id="pin2" type="password" inputmode="numeric" class="pin" autocomplete="new-password">
-    <button class="btn primary" id="doSetup">Wallet banayein</button>
+    <h3 data-i18n="va.setupH">Pehli dafa PIN banayein</h3>
+    <p class="note" data-i18n-html="va.setupN">Kam az kam 6 digits. <b>PIN bhool gaye to data wapas nahi aa sakta</b> — koi bhi (MemorixLive samet) isay khol nahi sakta.</p>
+    <label data-i18n="va.pin1">Naya PIN</label><input id="pin1" type="password" inputmode="numeric" class="pin" autocomplete="new-password">
+    <label data-i18n="va.pin2">PIN dobara</label><input id="pin2" type="password" inputmode="numeric" class="pin" autocomplete="new-password">
+    <button class="btn primary" id="doSetup" data-i18n="va.make">Wallet banayein</button>
     <p class="note" id="setupMsg"></p>
   </div>
 
   <div class="panel hide" id="unlock">
-    <h3>PIN darj karein</h3>
+    <h3 data-i18n="va.unlockH">PIN darj karein</h3>
     <input id="pin" type="password" inputmode="numeric" class="pin" autocomplete="current-password">
-    <button class="btn primary" id="doUnlock">Kholein</button>
+    <button class="btn primary" id="doUnlock" data-i18n="va.open">Kholein</button>
     <p class="note" id="unlockMsg"></p>
-    <p class="note"><a href="#" id="reset" style="text-decoration:underline">PIN bhool gaye? Wallet reset (saara data delete)</a></p>
+    <p class="note"><a href="#" id="reset" style="text-decoration:underline" data-i18n="va.reset">PIN bhool gaye? Wallet reset (saara data delete)</a></p>
   </div>
 
   <div class="hide" id="main">
     <div class="panel">
-      <h3>Nayi cheez mehfooz karein</h3>
+      <h3 data-i18n="va.newH">Nayi cheez mehfooz karein</h3>
       <div class="row">
-        <div><label>Naam</label><input id="itTitle" placeholder="Wasiyat 2026"></div>
-        <div><label>Category</label>
-          <select id="itCat"><option>Wasiyat / Will</option><option>Ahem Document</option><option>Project</option><option>Raaz / Secret Note</option><option>Other</option></select>
+        <div><label data-i18n="va.name">Naam</label><input id="itTitle" placeholder="Wasiyat 2026" data-i18n-ph="va.titlePh"></div>
+        <div><label data-i18n="va.cat">Category</label>
+          <select id="itCat"><option value="Wasiyat / Will" data-i18n="va.c1">Wasiyat / Will</option><option value="Ahem Document" data-i18n="va.c2">Ahem Document</option><option value="Project" data-i18n="va.c3">Project</option><option value="Raaz / Secret Note" data-i18n="va.c4">Raaz / Secret Note</option><option value="Other" data-i18n="va.c5">Other</option></select>
         </div>
       </div>
-      <label>Note (ya sirf file chunein)</label>
-      <textarea id="itNote" rows="3" placeholder="Yahan likhein…"></textarea>
-      <label>File (PDF, photo, document…)</label>
+      <label data-i18n="va.note">Note (ya sirf file chunein)</label>
+      <textarea id="itNote" rows="3" placeholder="Yahan likhein…" data-i18n-ph="va.notePh"></textarea>
+      <label data-i18n="va.file">File (PDF, photo, document…)</label>
       <input type="file" id="itFile">
-      <button class="btn primary" id="save">🔒 Mehfooz karein</button>
-      <button class="btn" id="lockNow">Lock karein</button>
+      <button class="btn primary" id="save" data-i18n="va.save">🔒 Mehfooz karein</button>
+      <button class="btn" id="lockNow" data-i18n="va.lock">Lock karein</button>
       <p class="note" id="saveMsg"></p>
     </div>
-    <h3 style="margin:28px 0 4px">Aap ki cheezen</h3>
+    <h3 style="margin:28px 0 4px" data-i18n="va.items">Aap ki cheezen</h3>
     <div id="list"></div>
   </div>
 
-  <p class="note" style="margin-top:26px">Is waqt wallet isi device/browser mein encrypted mehfooz hota hai (AES-256, PIN se). Browser data clear karne par ya device badalne par yeh nahi milega — baad ke version mein encrypted cloud backup shamil hoga.</p>
+  <p class="note" style="margin-top:26px" data-i18n="va.foot">Is waqt wallet isi device/browser mein encrypted mehfooz hota hai (AES-256, PIN se). Browser data clear karne par ya device badalne par yeh nahi milega — baad ke version mein encrypted cloud backup shamil hoga.</p>
 </div></main>
 
-<dialog id="dlg"><h3 id="dTitle"></h3><pre id="dBody"></pre><button class="btn" id="dClose">Band</button></dialog>
+<dialog id="dlg"><h3 id="dTitle"></h3><pre id="dBody"></pre><button class="btn" id="dClose" data-i18n="va.close">Band</button></dialog>
 
 <script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/pwa.js"></script>
 <script src="js/vault.js"></script>
 </body>
