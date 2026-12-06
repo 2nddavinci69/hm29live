@@ -9,9 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
-<body>
+<body class="locked">
+<style>body.locked>*:not(#alock){display:none!important}#alock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;background:#060914}#alock .panel{max-width:360px;width:100%;text-align:center}#alock input{text-align:center;letter-spacing:.6em;font-size:1.4rem;margin-top:10px}</style>
+<div id="alock"><div class="panel"><img src="logo.svg" alt="" width="56" height="56"><h2 id="alTitle" style="margin:.5rem 0">Admin PIN</h2><p class="note" id="alNote"></p><input id="alPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><input id="alPin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="display:none"><button class="btn primary" id="alBtn" style="margin-top:14px">Kholein</button><p class="note err" id="alMsg"></p></div></div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>Memorix</b><i>Live</i></span></a>
   <a class="btn sm" href="index.html">Home</a>
@@ -63,6 +65,7 @@
   </div>
 </div></main>
 
+<script src="js/adminlock.js"></script>
 <script src="js/config.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
