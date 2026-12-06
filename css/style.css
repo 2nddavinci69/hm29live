@@ -144,3 +144,31 @@ option{color:#000}
 .ficon.sm::before{width:10px;height:10px;border-bottom-left-radius:6px}
 @media(max-width:560px){.ficon{width:34px;height:42px;font-size:.54rem}.ficons{gap:8px}}
 @media(max-width:520px){.file .fn{flex-basis:calc(100% - 60px)}}
+
+/* ---- file icons: glyph above the extension label ---- */
+.ficon::after{content:"";position:absolute;left:50%;top:9px;width:22px;height:22px;transform:translateX(-50%);background:var(--g) center/contain no-repeat}
+.ficon.sm::after{top:6px;width:16px;height:16px}
+.ficon{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M5 12h14M5 17h9'/%3E%3C/svg%3E")}
+.ficon-doc{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l2.5 13L9 9l3.5 9L15 5'/%3E%3Cpath d='M18 8h3M18 12h3M18 16h3'/%3E%3C/svg%3E")}
+.ficon-pdf{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19c5-2 7-6 8-14 1 8 3 12 8 14-6-1-10-1-16 0z'/%3E%3C/svg%3E")}
+.ficon-sheet{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='2'/%3E%3Cpath d='M4 10h16M4 14.5h16M10 5v14'/%3E%3C/svg%3E")}
+.ficon-slide{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='1.5'/%3E%3Cpath d='M12 16v4M8 20h8M8 13v-3M12 13V8M16 13v-2'/%3E%3C/svg%3E")}
+.ficon-image{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M3 17l5-4 4 3 3-2 6 4'/%3E%3C/svg%3E")}
+.ficon-video{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 8.5l5.5 3.5-5.5 3.5z' fill='white'/%3E%3C/svg%3E")}
+.ficon-audio{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l10-2v13'/%3E%3Ccircle cx='6.5' cy='18' r='2.5'/%3E%3Ccircle cx='16.5' cy='16' r='2.5'/%3E%3C/svg%3E")}
+
+/* ---- language switch ---- */
+.langsw{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.04);margin-inline:auto 14px}
+.langsw button{background:none;border:0;color:var(--mute);font:600 .78rem/1 Inter,system-ui,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}
+.langsw button.on{background:linear-gradient(135deg,var(--gold),#c9a24a);color:#1a1405}
+.langsw button[data-l=ur]{font-family:'Noto Nastaliq Urdu',serif;line-height:1.4;padding:4px 11px}
+#langsw .langsw{margin:0}
+
+/* ---- Urdu (right-to-left) ---- */
+[data-lang=ur] body{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif;line-height:2.1}
+[data-lang=ur] h1,[data-lang=ur] h2,[data-lang=ur] h3,[data-lang=ur] .title{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:1.9;letter-spacing:0}
+[data-lang=ur] .logo,[data-lang=ur] .logo *{font-family:'Playfair Display',serif;direction:ltr}
+[data-lang=ur] .eyebrow,[data-lang=ur] .btn,[data-lang=ur] .menu{letter-spacing:0}
+[data-lang=ur] .btn{line-height:1.8}
+[data-lang=ur] .ficon,[data-lang=ur] .ficons{direction:ltr}
+[data-lang=ur] .stats b,[data-lang=ur] .num{font-family:'Playfair Display',serif}
