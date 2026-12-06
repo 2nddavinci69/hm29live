@@ -1,6 +1,6 @@
 {
-  "name": "HM29Live",
-  "short_name": "HM29Live",
+  "name": "MemorixLive",
+  "short_name": "MemorixLive",
   "description": "Scan the Memory. Watch it Live.",
   "start_url": "index.html",
   "scope": "./",

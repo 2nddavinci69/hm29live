@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yaad — HM29Live</title>
+<title>Yaad — MemorixLive</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#060914">
 <link rel="manifest" href="manifest.json">
@@ -15,7 +15,7 @@
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>HM29</b><i>Live</i></span></a>
+  <a class="logo" href="index.html"><img src="logo.svg" alt=""><span><b>Memorix</b><i>Live</i></span></a>
   <a class="btn primary sm" href="scan.html">📷 Scan</a>
 </div></header>
 <main class="page"><div class="wrap" style="max-width:760px">
@@ -33,7 +33,7 @@
   else Memory.loadManifest().then(function (cs) {
     var c = cs.filter(function (x) { return x.id === id; })[0];
     if (!c) throw new Error("Yeh yaad nahi mili.");
-    document.title = c.title + " — HM29Live";
+    document.title = c.title + " — MemorixLive";
     Memory.open(c, document.getElementById("root"), { autoplay: false });
   }).catch(function (e) {
     document.getElementById("root").innerHTML = "";
