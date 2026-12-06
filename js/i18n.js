@@ -182,6 +182,10 @@
   a("va.openf", "⬇ کھولیں", "⬇ Open");
   a("va.confirmDel", "یہ چیز ڈیلیٹ کریں؟", "Delete this item?");
 
+  a("lic.h", "لائسنس کی مدت ختم ہو گئی", "Your license has expired");
+  a("lic.p", "یہ سروس دوبارہ چلانے کے لیے ممورکس لائیو سے رابطہ کریں۔", "Please contact MemorixLive to reactivate this service.");
+  a("lic.soon", "لائسنس جلد ختم ہو رہا ہے — باقی دن", "License expires soon — days left");
+
   function t(k, roman, vars) {
     var s = roman;
     if (L !== "roman" && D[L][k] != null) s = D[L][k];
