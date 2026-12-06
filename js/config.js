@@ -1,6 +1,6 @@
-// HM29Live — yahan se brand ki basic information badlein (poori website mein khud update ho jati hai)
+// MemorixLive — yahan se brand ki basic information badlein (poori website mein khud update ho jati hai)
 window.HM = {
-  brand: "HM29Live",
+  brand: "MemorixLive",
   tagline: "Scan the Memory. Watch it Live.",
   owner: "Mushtaque Ahmed Rajput",
   role: "Digital Memories Creator",

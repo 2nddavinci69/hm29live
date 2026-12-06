@@ -1,4 +1,4 @@
-// HM29Live admin — runs fully in the browser. Output is a ZIP to be merged into the GitHub repo.
+// MemorixLive admin — runs fully in the browser. Output is a ZIP to be merged into the GitHub repo.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var msg = $("msg"), bar = $("bar");
@@ -81,7 +81,7 @@
       return zip.generateAsync({ type: "blob" });
     }).then(function (blob) {
       var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "hm29live-" + id + ".zip";
+      a.href = URL.createObjectURL(blob); a.download = "memorixlive-" + id + ".zip";
       document.body.appendChild(a); a.click(); a.remove();
       say("ZIP download ho gayi.", "ok");
       $("out").style.display = "block";

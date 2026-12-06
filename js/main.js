@@ -1,4 +1,4 @@
-// HM29Live — shared page behaviour
+// MemorixLive — shared page behaviour
 (function () {
   var HM = window.HM || {};
   document.querySelectorAll("[data-hm]").forEach(function (el) {
@@ -6,7 +6,7 @@
     if (HM[k]) el.textContent = HM[k];
   });
   document.querySelectorAll("[data-wa]").forEach(function (a) {
-    var msg = a.getAttribute("data-wa") || "Assalam o Alaikum, mujhe HM29Live ki service chahiye.";
+    var msg = a.getAttribute("data-wa") || "Assalam o Alaikum, mujhe MemorixLive ki service chahiye.";
     a.href = "https://wa.me/" + (HM.whatsapp || "") + "?text=" + encodeURIComponent(msg);
   });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
