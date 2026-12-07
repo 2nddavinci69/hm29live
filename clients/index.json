@@ -40,6 +40,22 @@
         }
       ],
       "inAll": true
+    },
+    {
+      "id": "test-bunny",
+      "title": "test bunny",
+      "type": "Brand Ad",
+      "target": "clients/test-bunny-target.png",
+      "mind": "clients/test-bunny-target.mind",
+      "mode": "video",
+      "videos": [
+        {
+          "name": "Video",
+          "url": "https://memorixlive-videos.b-cdn.net/evbiketest.mp4"
+        }
+      ],
+      "files": [],
+      "inAll": true
     }
   ]
 }
