@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /license-maker.html
+Disallow: /m.html
+Disallow: /clients/
+
+Sitemap: https://memorixlive.com/sitemap.xml
