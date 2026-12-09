@@ -77,6 +77,22 @@
         }
       ],
       "inAll": true
+    },
+    {
+      "id": "hm-2000",
+      "title": "birthday",
+      "type": "Birthday",
+      "target": "clients/hm-2000-target.jpg",
+      "mind": "clients/hm-2000-target.mind",
+      "mode": "docs",
+      "videos": [],
+      "files": [
+        {
+          "name": "Gemini_Generated_Image_hp2z4ohp2z4ohp2z.jpeg",
+          "url": "clients/hm-2000-Gemini_Generated_Image_hp2z4ohp2z4ohp2z.jpeg"
+        }
+      ],
+      "inAll": true
     }
   ]
 }
