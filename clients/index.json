@@ -56,6 +56,27 @@
       ],
       "files": [],
       "inAll": true
+    },
+    {
+      "id": "hm-1000",
+      "title": "test",
+      "type": "Brand Ad",
+      "target": "clients/hm-1000-target.jpg",
+      "mind": "clients/hm-1000-target.mind",
+      "mode": "both",
+      "videos": [
+        {
+          "name": "Video",
+          "url": "https://memorixlive-videos.b-cdn.net/evbiketest.mp4"
+        }
+      ],
+      "files": [
+        {
+          "name": "STUDIO69_Database.xlsx",
+          "url": "https://memorixlive-videos.b-cdn.net/STUDIO69_Database.xlsx"
+        }
+      ],
+      "inAll": true
     }
   ]
 }
