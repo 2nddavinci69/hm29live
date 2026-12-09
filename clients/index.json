@@ -93,6 +93,27 @@
         }
       ],
       "inAll": true
+    },
+    {
+      "id": "test-wed",
+      "title": "wedding",
+      "type": "Wedding",
+      "target": "clients/test-wed-target.png",
+      "mind": "clients/test-wed-target.mind",
+      "mode": "both",
+      "videos": [
+        {
+          "name": "Video",
+          "url": "https://memorixlive-videos.b-cdn.net/weddingg.mp4"
+        }
+      ],
+      "files": [
+        {
+          "name": "wedding.png",
+          "url": "https://memorixlive-videos.b-cdn.net/wedding.png"
+        }
+      ],
+      "inAll": true
     }
   ]
 }
