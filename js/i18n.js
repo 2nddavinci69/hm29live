@@ -17,6 +17,18 @@
   a("nav.home", "ہوم", "Home");
   a("nav.close", "✕ بند", "✕ Close");
 
+  a("nav.partner", "پارٹنر", "Partner");
+  a("p.eyebrow", "شراکت", "Partnership");
+  a("p.title", "ہمارے <span class=\"gold\">پارٹنر</span> بنیں", "Become our <span class=\"gold\">partner</span>");
+  a("p.lead", "فوٹوگرافر، فریم شاپ، ویڈنگ پلانر یا حج/عمرہ ایجنٹ ہیں؟ اپنے گاہک کو ممورکس لائیو سے ملوائیں اور ہر نئی فروخت پر کمیشن کمائیں۔", "Photographer, frame shop, wedding planner or Hajj/Umrah agent? Introduce your customers to MemorixLive and earn commission on every new sale.");
+  a("p.h1", "1. اپلائی کریں", "1. Apply");
+  a("p.t1", "واٹس ایپ پر اپنا نام اور کام بتائیں۔ آپ کو اپنا ریفرل کوڈ ملے گا۔", "Message us on WhatsApp with your name and work. You get your own referral code.");
+  a("p.h2", "2. گاہک بھیجیں", "2. Send customers");
+  a("p.t2", "گاہک کو اپنا کوڈ یا لنک دیں۔ وہ آرڈر کے وقت کوڈ بتائے۔", "Give the customer your code or link. They quote it when ordering.");
+  a("p.h3", "3. کمیشن پائیں", "3. Earn commission");
+  a("p.t3", "پوری ادائیگی ملنے کے بعد ہر مہینے جاز کیش/ایزی پیسہ سے کمیشن۔", "Commission by JazzCash/Easypaisa every month, after full payment is received.");
+  a("p.btn", "🤝 پارٹنر بننے کے لیے واٹس ایپ", "🤝 WhatsApp to become a partner");
+
   // ---------- index
   a("t.index", "ممورکس لائیو — یاد کو اسکین کریں، لائیو دیکھیں", "MemorixLive — Scan the Memory. Watch it Live.");
   a("h.eyebrow", "ڈیجیٹل یادیں • لائیو", "Digital Memories • Live");
