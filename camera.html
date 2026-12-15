@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Scan — MemorixLive</title>
+<!-- Yeh page sirf camera ke liye hai: koi menu, logo ya intro nahi. QR code aur tasveer, dono isi camera se scan hote hain. -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=27">
+<style>
+  html,body{height:100%;margin:0;background:#000;overflow:hidden}
+  #stage{position:fixed;inset:0;z-index:0;background:#000}
+  #stage a-scene{position:absolute;inset:0}
+  /* Camera ki video ko poori screen par bharne dein */
+  #stage video,body>video{max-width:none!important;max-height:none!important}
+  #status{position:fixed;z-index:12;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.95rem;padding:0 16px;text-shadow:0 2px 8px #000;color:#fff}
+  #status:empty{display:none}
+  .sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overflow-x:hidden;background:rgba(10,14,30,.97);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 18px calc(28px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(16px)}
+  .sheet.open{transform:none}
+  .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  #sound[hidden]{display:none}
+  /* A-Frame ke apne buttons/popup (fullscreen, "phone ghumayen") chhupa dein: sirf camera nazar aaye */
+  .a-enter-vr,.a-orientation-modal,.a-loader-title{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="status" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="actions">
+    <button class="btn sm primary" id="sound" hidden>🔊</button>
+    <button class="btn sm" id="stopCam" data-i18n="sc.stop">📷 Camera band karein (video chalti rahegi)</button>
+    <button class="btn sm primary" id="again" data-i18n="sc.again">🔄 Dobara scan</button>
+  </div>
+  <div id="memory"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/license.js"></script>
+<script src="js/pwa.js"></script>
+<script src="lib-aframe.js"></script>
+<script src="lib-mindar-image-aframe.js"></script>
+<script src="lib-jsqr.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/camera.js"></script>
+</body>
+</html>
