@@ -8,7 +8,7 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var T = function (k, r) { return window.I18N ? I18N.t(k, r) : r; };
-  var stage = $("stage"), statusEl = $("status"), sheet = $("sheet"), soundBtn = $("sound");
+  var stage = $("stage"), statusEl = $("status"), sheet = $("sheet"), soundBtn = $("sound"), reticle = $("reticle");
   var params = new URLSearchParams(location.search);
   var list = [], all = [], mindSrc = "", opened = null, wake = null, running = false, qrTimer = null;
   var canvas = document.createElement("canvas");
@@ -46,7 +46,7 @@
       $("t" + i).addEventListener("targetFound", function () { found(c); });
     });
     var scene = currentScene();
-    scene.addEventListener("arReady", function () { say(""); startQr(); });
+    scene.addEventListener("arReady", function () { say(""); reticle.classList.add("on"); startQr(); });
     scene.addEventListener("arError", function () { say(T("sc.camfail", "Camera shuru nahi ho saka. Permission check karein."), "err"); });
     running = true;
     setTimeout(function () {
@@ -105,6 +105,7 @@
     if (opened === c.id) return;
     opened = c.id;
     stopQr();
+    reticle.classList.remove("on");
     if (navigator.vibrate) navigator.vibrate(60);
     var show = function () {
       say("");
@@ -141,6 +142,7 @@
       if (v.srcObject) { v.srcObject.getTracks().forEach(function (t) { t.stop(); }); v.remove(); }
     });
     running = false;
+    reticle.classList.remove("on");
   }
 
   function scanAgain() {
@@ -148,7 +150,7 @@
     var v = document.querySelector("#memory video"); if (v) v.pause();
     opened = null;
     if (!running) { buildScene(); say(T("sc.starting", "Camera shuru ho raha hai…")); }
-    else { say(""); startQr(); }
+    else { say(""); reticle.classList.add("on"); startQr(); }
   }
 
   $("stopCam").addEventListener("click", stopCamera);
