@@ -156,6 +156,35 @@
   $("stopCam").addEventListener("click", stopCamera);
   $("again").addEventListener("click", scanAgain);
 
+  // ---------- phone ki screen par icon lagana (sirf scan ke baad wale panel mein dikhta hai)
+  var installBtn = $("install"), iosTip = $("iosTip"), deferred = null;
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  function tx(m) { return m[lang()] || m.roman; }
+  installBtn.textContent = tx({
+    roman: "📲 Is scanner ko phone par lagayein",
+    ur: "📲 اس اسکینر کو فون پر لگائیں",
+    en: "📲 Add this scanner to your phone"
+  });
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();          // camera screen par browser ka apna popup na aaye
+    deferred = e;
+    if (!standalone) installBtn.hidden = false;
+  });
+  installBtn.addEventListener("click", function () {
+    if (!deferred) return;
+    var p = deferred; deferred = null; installBtn.hidden = true;
+    try { p.prompt(); } catch (e) {}
+  });
+  window.addEventListener("appinstalled", function () { installBtn.hidden = true; });
+  if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    iosTip.textContent = tx({
+      roman: "iPhone: Share ▸ \"Add to Home Screen\" dabayein. Phir icon se seedha camera khulega.",
+      ur: "آئی فون: شیئر ▸ \"Add to Home Screen\" دبائیں۔ پھر آئیکن سے سیدھا کیمرا کھلے گا۔",
+      en: "iPhone: tap Share ▸ \"Add to Home Screen\". The icon will then open the camera directly."
+    });
+    iosTip.hidden = false;
+  }
+
   // ---------- khud shuru
   function start() {
     if (!window.AFRAME || !window.MINDAR) {
