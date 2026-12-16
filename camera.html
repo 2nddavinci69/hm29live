@@ -8,8 +8,12 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest-camera.json">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
@@ -35,7 +39,7 @@
   .sheet.open{transform:none}
   .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  #sound[hidden]{display:none}
+  #sound[hidden],#install[hidden],#iosTip[hidden]{display:none}
   /* A-Frame ke apne buttons/popup (fullscreen, "phone ghumayen") chhupa dein: sirf camera nazar aaye */
   .a-enter-vr,.a-orientation-modal,.a-loader-title{display:none!important}
 </style>
@@ -52,7 +56,9 @@
     <button class="btn sm primary" id="sound" hidden>🔊</button>
     <button class="btn sm" id="stopCam" data-i18n="sc.stop">📷 Camera band karein (video chalti rahegi)</button>
     <button class="btn sm primary" id="again" data-i18n="sc.again">🔄 Dobara scan</button>
+    <button class="btn sm" id="install" hidden>📲</button>
   </div>
+  <p class="note" id="iosTip" hidden></p>
   <div id="memory"></div>
 </div>
 
