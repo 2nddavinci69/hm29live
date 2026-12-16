@@ -101,7 +101,25 @@
   }
 
   // ---------- nateeja
+  // camera.html?tv=<code> : phone sirf scanner hai, video TV/LED par chalti hai
+  var tvCode = window.MXRelay ? MXRelay.cleanCode(params.get("tv")) : "";
+
+  function foundForTv(c) {
+    if (opened === c.id) return;
+    opened = c.id;
+    if (navigator.vibrate) navigator.vibrate(60);
+    say(T("tv.sending", "TV par bhej rahe hain…") + " " + (c.title || ""), "ok");
+    MXRelay.send(tvCode, c.id).then(function () {
+      say(T("tv.sent", "TV par chal rahi hai ✓") + " " + (c.title || ""), "ok");
+    }).catch(function () {
+      say(T("tv.fail", "TV tak nahi pahunch saka. Internet check karein aur TV ka QR dobara scan karein."), "err");
+    });
+    // 6 second baad dobara scan ke liye tayar (camera chalta rehta hai)
+    setTimeout(function () { opened = null; if (running && !qrTimer) startQr(); }, 6000);
+  }
+
   function found(c) {
+    if (tvCode) return foundForTv(c);
     if (opened === c.id) return;
     opened = c.id;
     stopQr();
