@@ -16,6 +16,7 @@
 
   function say(t, cls) { statusEl.textContent = t || ""; statusEl.className = cls || ""; }
   function tx2(m) { return m[lang()] || m.roman; }
+  var holdMsg = false;
   function lang() { return window.I18N && I18N.lang ? I18N.lang() : "roman"; }
 
   function resolveMind() {
@@ -47,7 +48,7 @@
       $("t" + i).addEventListener("targetFound", function () { found(c); });
     });
     var scene = currentScene();
-    scene.addEventListener("arReady", function () { say(params.get("pick") ? T("up.hint", "Upar wala button dabayen aur apni tasveer chunein.") : "", params.get("pick") ? "ok" : ""); reticle.classList.add("on"); startQr(); });
+    scene.addEventListener("arReady", function () { if (!holdMsg) say(params.get("pick") ? T("up.hint", "Upar wala button dabayen aur apni tasveer chunein.") : "", params.get("pick") ? "ok" : ""); reticle.classList.add("on"); startQr(); });
     scene.addEventListener("arError", function () { say(T("sc.camfail", "Camera shuru nahi ho saka. Permission check karein."), "err"); });
     running = true;
     setTimeout(function () {
@@ -213,23 +214,33 @@
       return;
     }
     busy = true;
+    pickBtn.disabled = true;
+    // Camera band karte hain: phone ka poora zor tasveer pehchanne par lagta hai
+    var wasRunning = running;
+    if (running) stopCamera();
     say(T("up.wait", "Tasveer dekh rahe hain…"), "ok");
     var sizes = [800, 400, 1000, 640, 1280, 1600];
+    var finish = function (c, errKey) {
+      busy = false; pickBtn.disabled = false; fileIn.value = "";
+      if (c) { say(""); found(c); return; }
+      if (wasRunning && !running) { holdMsg = true; setTimeout(function () { holdMsg = false; }, 7000); buildScene(); }
+      if (errKey === "err") say(T("up.err", "Tasveer parhi nahi ja saki. Dobara koshish karein."), "err");
+      else say(T("up.none", "Is tasveer se koi yaad nahi mili. Wohi asli tasveer (saaf aur poori) chunein."), "err");
+    };
+    // Kahin atak jaye to 45 second baad wapas
+    var guard = setTimeout(function () { if (busy) finish(null, "err"); }, 45000);
     loadImg(file).then(function (im) {
       var n = 0;
       function go() {
         if (n >= sizes.length) return null;
+        say(T("up.wait", "Tasveer dekh rahe hain…") + " (" + (n + 1) + "/" + sizes.length + ")", "ok");
         return tryOne(im, sizes[n++]).then(function (c) { return c || go(); });
       }
       return go();
     }).then(function (c) {
-      if (c) { say(""); found(c); }
-      else say(T("up.none", "Is tasveer se koi yaad nahi mili. Wohi asli tasveer (saaf aur poori) chunein."), "err");
+      clearTimeout(guard); if (busy) finish(c);
     }).catch(function () {
-      say(T("up.err", "Tasveer parhi nahi ja saki. Dobara koshish karein."), "err");
-    }).then(function () {
-      busy = false;
-      fileIn.value = "";
+      clearTimeout(guard); if (busy) finish(null, "err");
     });
   }
   pickBtn.textContent = tx2({
