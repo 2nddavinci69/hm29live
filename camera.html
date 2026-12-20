@@ -41,6 +41,9 @@
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
   .pick{position:fixed;z-index:15;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(10,14,30,.78);backdrop-filter:blur(8px)}
   .pick[hidden]{display:none}
+  .pick.hint{box-shadow:0 0 0 3px #e8c468,0 0 22px 6px rgba(232,196,104,.6);animation:pk 1.4s ease-in-out infinite}
+  @keyframes pk{50%{box-shadow:0 0 0 3px #e8c468,0 0 4px 0 rgba(232,196,104,.2)}}
+  @media (prefers-reduced-motion:reduce){.pick.hint{animation:none}}
   #sound[hidden],#install[hidden],#iosTip[hidden]{display:none}
   /* A-Frame ke apne buttons/popup (fullscreen, "phone ghumayen") chhupa dein: sirf camera nazar aaye */
   .a-enter-vr,.a-orientation-modal,.a-loader-title{display:none!important}
