@@ -39,7 +39,7 @@
   .sheet.open{transform:none}
   .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  .pick{position:fixed;z-index:15;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(10,14,30,.78);backdrop-filter:blur(8px)}
+  .pick{position:fixed;z-index:15;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 24px);background:rgba(10,14,30,.78);backdrop-filter:blur(8px)}
   .pick[hidden]{display:none}
   .pick.hint{box-shadow:0 0 0 3px #e8c468,0 0 22px 6px rgba(232,196,104,.6);animation:pk 1.4s ease-in-out infinite}
   @keyframes pk{50%{box-shadow:0 0 0 3px #e8c468,0 0 4px 0 rgba(232,196,104,.2)}}
