@@ -39,6 +39,8 @@
   .sheet.open{transform:none}
   .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .pick{position:fixed;z-index:15;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(10,14,30,.78);backdrop-filter:blur(8px)}
+  .pick[hidden]{display:none}
   #sound[hidden],#install[hidden],#iosTip[hidden]{display:none}
   /* A-Frame ke apne buttons/popup (fullscreen, "phone ghumayen") chhupa dein: sirf camera nazar aaye */
   .a-enter-vr,.a-orientation-modal,.a-loader-title{display:none!important}
@@ -48,6 +50,8 @@
 
 <div id="stage"></div>
 <div class="reticle" id="reticle" aria-hidden="true"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i></div>
+<button class="btn sm pick" id="pick" type="button"></button>
+<input type="file" id="file" accept="image/*" hidden>
 <div id="status" role="status" aria-live="polite"></div>
 
 <div class="sheet" id="sheet">
