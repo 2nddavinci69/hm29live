@@ -47,7 +47,7 @@
       $("t" + i).addEventListener("targetFound", function () { found(c); });
     });
     var scene = currentScene();
-    scene.addEventListener("arReady", function () { say(""); reticle.classList.add("on"); startQr(); });
+    scene.addEventListener("arReady", function () { say(params.get("pick") ? T("up.hint", "Upar wala button dabayen aur apni tasveer chunein.") : "", params.get("pick") ? "ok" : ""); reticle.classList.add("on"); startQr(); });
     scene.addEventListener("arError", function () { say(T("sc.camfail", "Camera shuru nahi ho saka. Permission check karein."), "err"); });
     running = true;
     setTimeout(function () {
@@ -238,6 +238,11 @@
     en: "🖼 Choose a photo from gallery"
   });
   pickBtn.addEventListener("click", function () { fileIn.click(); });
+  // Website ke neeche wale button se aayein (camera.html?pick=1): button chamakta hai aur hidayat dikhti hai
+  if (params.get("pick")) {
+    pickBtn.classList.add("hint");
+    say(T("up.hint", "Upar wala button dabayen aur apni tasveer chunein."), "ok");
+  }
   fileIn.addEventListener("change", function () { fromImage(fileIn.files && fileIn.files[0]); });
 
   $("stopCam").addEventListener("click", stopCamera);
