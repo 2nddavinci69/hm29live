@@ -15,6 +15,7 @@
   var ctx = canvas.getContext("2d", { willReadFrequently: true }) || canvas.getContext("2d");
 
   function say(t, cls) { statusEl.textContent = t || ""; statusEl.className = cls || ""; }
+  function tx2(m) { return m[lang()] || m.roman; }
   function lang() { return window.I18N && I18N.lang ? I18N.lang() : "roman"; }
 
   function resolveMind() {
@@ -125,6 +126,7 @@
     stopQr();
     reticle.classList.remove("on");
     if (navigator.vibrate) navigator.vibrate(60);
+    pickBtn.hidden = true;
     var show = function () {
       say("");
       var vid = Memory.open(c, $("memory"), { autoplay: true });
@@ -165,11 +167,78 @@
 
   function scanAgain() {
     sheet.classList.remove("open");
+    pickBtn.hidden = false;
     var v = document.querySelector("#memory video"); if (v) v.pause();
     opened = null;
     if (!running) { buildScene(); say(T("sc.starting", "Camera shuru ho raha hai…")); }
     else { say(""); reticle.classList.add("on"); startQr(); }
   }
+
+  // ---------- gallery se tasveer chunna (camera ke bina bhi)
+  // Registered tasveer (jo .mind mein hai) ki photo ya screenshot upload karein: wohi video/documents khul jate hain.
+  var pickBtn = $("pick"), fileIn = $("file"), busy = false;
+  function loadImg(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error("img")); };
+      im.src = u;
+    });
+  }
+  // Ek hi tasveer ko kai size par try karte hain: kam detail wali tasveer kisi ek size par hi pehchani jati hai.
+  function tryOne(im, mx) {
+    var k = mx / Math.max(im.naturalWidth, im.naturalHeight);
+    var w = Math.max(32, Math.round(im.naturalWidth * k)), h = Math.max(32, Math.round(im.naturalHeight * k));
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    cv.getContext("2d").drawImage(im, 0, 0, w, h);
+    var ctl = new MINDAR.IMAGE.Controller({ inputWidth: w, inputHeight: h, maxTrack: 1 });
+    var done = function (r) { try { ctl.dispose(); } catch (e) {} return r; };
+    return ctl.addImageTargets(mindSrc).then(function () { return ctl.detect(cv); }).then(function (d) {
+      var i = 0;
+      function next() {
+        if (i >= list.length) return null;
+        var idx = i++;
+        return ctl.match(d.featurePoints, idx).then(function (m) {
+          return m && m.modelViewTransform ? list[idx] : next();
+        });
+      }
+      return next();
+    }).then(done, function (e) { done(); throw e; });
+  }
+  function fromImage(file) {
+    if (busy || !file) return;
+    if (!window.MINDAR || !MINDAR.IMAGE || !mindSrc) {
+      say(T("sc.nolib", "Scanner ki libraries load nahi huin. Internet check karke page dobara kholein."), "err");
+      return;
+    }
+    busy = true;
+    say(T("up.wait", "Tasveer dekh rahe hain…"), "ok");
+    var sizes = [800, 400, 1000, 640, 1280, 1600];
+    loadImg(file).then(function (im) {
+      var n = 0;
+      function go() {
+        if (n >= sizes.length) return null;
+        return tryOne(im, sizes[n++]).then(function (c) { return c || go(); });
+      }
+      return go();
+    }).then(function (c) {
+      if (c) { say(""); found(c); }
+      else say(T("up.none", "Is tasveer se koi yaad nahi mili. Wohi asli tasveer (saaf aur poori) chunein."), "err");
+    }).catch(function () {
+      say(T("up.err", "Tasveer parhi nahi ja saki. Dobara koshish karein."), "err");
+    }).then(function () {
+      busy = false;
+      fileIn.value = "";
+    });
+  }
+  pickBtn.textContent = tx2({
+    roman: "🖼 Gallery se tasveer chunein",
+    ur: "🖼 گیلری سے تصویر چنیں",
+    en: "🖼 Choose a photo from gallery"
+  });
+  pickBtn.addEventListener("click", function () { fileIn.click(); });
+  fileIn.addEventListener("change", function () { fromImage(fileIn.files && fileIn.files[0]); });
 
   $("stopCam").addEventListener("click", stopCamera);
   $("again").addEventListener("click", scanAgain);
