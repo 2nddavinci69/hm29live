@@ -139,6 +139,27 @@
         }
       ],
       "inAll": true
+    },
+    {
+      "id": "se-0005",
+      "title": "se",
+      "type": "Brand Ad",
+      "target": "clients/se-0005-target.png",
+      "mind": "clients/se-0005-target.mind",
+      "mode": "both",
+      "videos": [
+        {
+          "name": "Video",
+          "url": "https://memorixlive-videos.b-cdn.net/se.mp4"
+        }
+      ],
+      "files": [
+        {
+          "name": "see.jpg",
+          "url": "https://memorixlive-videos.b-cdn.net/see.jpg"
+        }
+      ],
+      "inAll": true
     }
   ]
 }
