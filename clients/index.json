@@ -114,6 +114,31 @@
         }
       ],
       "inAll": true
+    },
+    {
+      "id": "hbl-0004",
+      "title": "hbl-atm",
+      "type": "Brand Ad",
+      "target": "clients/hbl-0004-target.png",
+      "mind": "clients/hbl-0004-target.mind",
+      "mode": "both",
+      "videos": [
+        {
+          "name": "Video",
+          "url": "https://memorixlive-videos.b-cdn.net/How%20to%20Withdraw%20Cash%20from%20an%20HBL%20ATM.mp4"
+        }
+      ],
+      "files": [
+        {
+          "name": "atm cards.png",
+          "url": "https://memorixlive-videos.b-cdn.net/atm%20cards.png"
+        },
+        {
+          "name": "List_of_Branches_-_HBL.pdf",
+          "url": "https://memorixlive-videos.b-cdn.net/List_of_Branches_-_HBL.pdf"
+        }
+      ],
+      "inAll": true
     }
   ]
 }
